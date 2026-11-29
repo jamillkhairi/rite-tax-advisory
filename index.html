@@ -576,6 +576,64 @@
             container.scrollTop = container.scrollHeight;
         }
 
+        function appendThinkingBubble() {
+            var container = document.getElementById('floatingChatContainer');
+            if (!container) return null;
+            var id = 'ai-thinking-' + Date.now();
+            var thinkingText = currentLang === 'ms' ? 'Sedang berfikir...' : 'Thinking...';
+            container.innerHTML +=
+                '<div id="' + id + '" class="flex items-start gap-2.5">' +
+                    '<div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-[#718355] to-[#3A4E22] text-white font-black text-[10px] flex items-center justify-center shrink-0 shadow-sm">AI</div>' +
+                    '<div class="bg-[#718355]/30 border border-[#E9F5DB]/20 text-slate-200 rounded-2xl rounded-tl-none p-3.5 text-xs italic font-medium">' +
+                        thinkingText +
+                    '</div>' +
+                '</div>';
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeThinkingBubble(id) {
+            if (!id) return;
+            var el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        async function askHybridAi(queryText, topicOrText) {
+            var thinkingId = appendThinkingBubble();
+            try {
+                var controller = new AbortController();
+                var timer = setTimeout(function () { controller.abort(); }, 8000);
+
+                var res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: queryText, lang: currentLang }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timer);
+
+                if (res.ok) {
+                    var data = await res.json();
+                    removeThinkingBubble(thinkingId);
+                    if (data && data.reply) {
+                        appendFloatingMessage('bot', data.reply);
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Jatuh ke fallback lokal jika gagal atau tiada sambungan
+            }
+
+            removeThinkingBubble(thinkingId);
+            var fallbackReply = typeof getFloatingBotResponse === 'function'
+                ? getFloatingBotResponse(topicOrText, currentLang)
+                : (currentLang === 'en'
+                    ? "Tax review reference is being updated per the YA 2025 working paper."
+                    : "Rujukan semakan cukai sedang dikemas kini mengikut kertas kerja Tahun Taksiran 2025.");
+            appendFloatingMessage('bot', fallbackReply);
+        }
+
         function processFloatingMessage() {
             var inputField = document.getElementById('floatingUserInput');
             var text = inputField.value.trim();
@@ -583,15 +641,7 @@
 
             appendFloatingMessage('user', text);
             inputField.value = '';
-
-            setTimeout(function () {
-                var reply = typeof getFloatingBotResponse === 'function'
-                    ? getFloatingBotResponse(text, currentLang)
-                    : (currentLang === 'en'
-                        ? "Tax review reference is being updated per the YA 2025 working paper."
-                        : "Rujukan semakan cukai sedang dikemas kini mengikut kertas kerja Tahun Taksiran 2025.");
-                appendFloatingMessage('bot', reply);
-            }, 300);
+            askHybridAi(text, text);
         }
 
         function sendFloatingPreset(topic) {
@@ -609,14 +659,7 @@
             }
 
             appendFloatingMessage('user', queryText);
-            setTimeout(function () {
-                var reply = typeof getFloatingBotResponse === 'function'
-                    ? getFloatingBotResponse(topic, currentLang)
-                    : (currentLang === 'en'
-                        ? "Tax review reference is being updated per the YA 2025 working paper."
-                        : "Rujukan semakan cukai sedang dikemas kini mengikut kertas kerja Tahun Taksiran 2025.");
-                appendFloatingMessage('bot', reply);
-            }, 300);
+            askHybridAi(queryText, topic);
         }
 
         function handleFloatingKey(e) {
