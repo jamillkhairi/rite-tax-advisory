@@ -1,7 +1,147 @@
-<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-    <h2 class="text-2xl font-bold mb-2">Modul 3: 'AaDab' Integrity & Section 140 Risk Scanner</h2>
-    <p class="text-gray-600 mb-4">Diagnostic decision tree & penilaian skor etika 'AaDab'.</p>
-    <div class="p-4 bg-gray-50 border rounded text-sm text-gray-500">
-        [Draft Space: Soalan imbasan etika s.140 GAAR akan diletakkan di sini]
+<div class="space-y-6 animate-in fade-in duration-300">
+    <!-- Pengepala Modul 3 (Pengimbas s.140) -->
+    <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl flex flex-wrap justify-between items-center gap-4 text-white relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#2D6A4F]/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF4D6D]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+        <div class="relative z-10">
+            <span class="bg-[#FF4D6D] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-white/20" data-i18n="m3Badge">Audit Penghindaran Cukai &bull; Tahun Taksiran 2025</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="m3Title">Pengimbas Antipenghindaran Seksyen 140</h2>
+            <p class="text-sm font-medium text-slate-200 mt-1" data-i18n="m3Desc">Semakan transaksi dan kuasa Ketua Pengarah Hasil Dalam Negeri di bawah Seksyen 140 Akta Cukai Pendapatan 1967.</p>
+        </div>
+        <div class="relative z-10 bg-[#081C15]/80 text-[#D8F3DC] px-4 py-3 rounded-2xl text-xs font-bold border border-[#D8F3DC]/25">
+            <span>🛡️</span> <span data-i18n="m3DgPower">Kuasa Ketua Pengarah Hasil Dalam Negeri: Mengabaikan atau Melaraskan Transaksi Rekaan</span>
+        </div>
+    </div>
+
+    <!-- Kandungan Analisis s.140 -->
+    <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl text-white relative overflow-hidden">
+        <div class="absolute -right-32 -top-32 w-96 h-96 bg-[#2D6A4F]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-[#FF4D6D]/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 pb-5 border-b border-[#D8F3DC]/20">
+            <div>
+                <h3 class="text-lg sm:text-xl font-black text-white" data-i18n="m3SectionTitle">Analisis Risiko Transaksi Syarikat (Rite Sdn. Bhd. &mdash; Tahun Taksiran 2025)</h3>
+                <p class="text-sm text-slate-300 mt-1" data-i18n="m3SectionDesc">Tapis transaksi berdasarkan tahap semakan audit atau Seksyen 140 dan klik kad untuk melihat justifikasi serta rujukan kertas kerja Tahun Taksiran 2025.</p>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center gap-1.5 bg-[#081C15]/80 p-1.5 rounded-2xl border border-[#D8F3DC]/25 text-xs font-bold shrink-0">
+                <button type="button" data-m3-filter="all" class="s140-filter cursor-pointer px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white font-black transition" data-i18n="m3FilterAll">Semua (4)</button>
+                <button type="button" data-m3-filter="high" class="s140-filter cursor-pointer px-3.5 py-2 rounded-xl text-slate-200 hover:text-white transition" data-i18n="m3FilterHigh">Perlu Semakan (2)</button>
+                <button type="button" data-m3-filter="low" class="s140-filter cursor-pointer px-3.5 py-2 rounded-xl text-slate-200 hover:text-white transition" data-i18n="m3FilterLow">Risiko Rendah (2)</button>
+            </div>
+        </div>
+        
+        <div id="m3CardsGrid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Kad 1: Perlu Semakan Rapi -->
+            <div data-risk="high"
+                data-detail-title="Semakan Seksyen 140: Pendahuluan Pembekal China dan Hutang Pesaing (Nota 5)"
+                data-detail-body="Dalam kes Rite Sdn. Bhd. bagi Tahun Taksiran 2025, pendahuluan pembekal China sebanyak RM 4,000,000 (pendahuluan modal) dan hutang lapuk yang diambil alih daripada pesaing sebanyak RM 815,000 perlu disemak dari segi tujuan komersial sebenar. Dalam kertas kerja Tahun Taksiran 2025, kedua-dua item ini ditambah balik sebanyak RM 4,815,000 di bawah Seksyen 34(2), Seksyen 34(3), Seksyen 39(1)(c) dan Ketetapan Umum 4/2019."
+                data-detail-title-en="Section 140 Review: China Supplier Advance and Competitor Debt (Note 5)"
+                data-detail-body-en="For Rite Sdn. Bhd. in YA 2025, the Chinese supplier advance of RM 4,000,000 (capital advance) and bad debt taken over from a competitor of RM 815,000 are reviewed for genuine commercial purpose. In the YA 2025 working paper, both items are added back by RM 4,815,000 under Sections 34(2), 34(3), 39(1)(c) and Public Ruling 4/2019."
+                class="s140-card cursor-pointer bg-[#081C15]/70 hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] border border-[#D8F3DC]/25 hover:border-white/40 p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                <span class="inline-block text-xs font-bold text-rose-300 bg-rose-950/80 px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m3Card1Badge">Perlu Semakan Rapi</span>
+                <h4 class="font-black text-white text-base mt-3 mb-2" data-i18n="m3Card1Title">Transaksi Luar Biasa: Pendahuluan dan Hutang Pesaing (Nota 5)</h4>
+                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="m3Card1Desc">Pendahuluan pembekal China sebanyak RM 4,000,000 dan hutang diambil alih daripada pesaing sebanyak RM 815,000 disemak dari sudut tujuan komersial serta dilaraskan di bawah Seksyen 34(2), Seksyen 34(3), Seksyen 39(1)(c) dan Ketetapan Umum 4/2019.</p>
+            </div>
+
+            <!-- Kad 2: Semakan Substantif -->
+            <div data-risk="high"
+                data-detail-title="Semakan Seksyen 140: Fi Jurutera Jerman dan Bantuan Teknikal Sweden (Nota 4 dan 15)"
+                data-detail-body="Bayaran khidmat atau bantuan teknikal luar negara (Jurutera Jerman sebanyak RM 30,000 di Nota 4 dan Bantuan Teknikal Sweden sebanyak RM 228,000 di Nota 15) perlu disokong kontrak sah dan pematuhan cukai pegangan di bawah Seksyen 109B. Dalam kertas kerja Tahun Taksiran 2025, kedua-duanya ditambah balik kerana tiada cukai pegangan di bawah Seksyen 109B, Seksyen 39(1)(j) dan Ketetapan Umum 10/2019."
+                data-detail-title-en="Section 140 Review: German Engineer Fee and Swedish Technical Assistance (Notes 4 and 15)"
+                data-detail-body-en="Foreign service or technical assistance fees (German engineer fee of RM 30,000 in Note 4 and Swedish technical assistance of RM 228,000 in Note 15) must be supported by valid contracts and Section 109B withholding tax compliance. In the YA 2025 working paper, both are added back due to non-compliance with Section 109B withholding tax under Section 39(1)(j) and Public Ruling 10/2019."
+                class="s140-card cursor-pointer bg-[#081C15]/70 hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] border border-[#D8F3DC]/25 hover:border-white/40 p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                <span class="inline-block text-xs font-bold text-amber-300 bg-amber-950/80 px-3 py-1 rounded-lg border border-amber-500/30" data-i18n="m3Card2Badge">Semakan Substantif</span>
+                <h4 class="font-black text-white text-base mt-3 mb-2" data-i18n="m3Card2Title">Bayaran Fi Luar Negara dan Pematuhan Cukai Pegangan (Nota 4 dan 15)</h4>
+                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="m3Card2Desc">Semak dokumen kontrak, skop perkhidmatan sebenar, dan pemotongan cukai pegangan Seksyen 109B bagi fi jurutera Jerman (RM 30,000) serta bantuan teknikal Sweden (RM 228,000).</p>
+            </div>
+
+            <!-- Kad 3: Risiko Rendah -->
+            <div data-risk="low"
+                data-detail-title="Semakan Seksyen 140: Urus Niaga Perniagaan Tulen"
+                data-detail-body="Urus niaga operasi biasa seperti jualan, komisen pedagang tempatan (Nota 6), kos bahan mentah rosak (Nota 3), dan pengangkutan eksport (Nota 10) yang dijalankan secara komersial tulen mempunyai risiko Seksyen 140 yang rendah apabila disokong dokumentasi yang jelas."
+                data-detail-title-en="Section 140 Review: Genuine Business Transactions"
+                data-detail-body-en="Routine operating transactions such as sales, local trader commissions (Note 6), spoiled raw materials cost (Note 3), and export freight (Note 10) conducted on a genuine commercial basis carry low Section 140 risk when supported by clear documentation."
+                class="s140-card cursor-pointer bg-[#081C15]/70 hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] border border-[#D8F3DC]/25 hover:border-white/40 p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                <span class="inline-block text-xs font-bold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m3Card3Badge">Risiko Rendah</span>
+                <h4 class="font-black text-white text-base mt-3 mb-2" data-i18n="m3Card3Title">Urus Niaga Perniagaan Tulen</h4>
+                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="m3Card3Desc">Transaksi operasi harian yang dijalankan atas dasar komersial tulen serta syarat pasaran munasabah tanpa manipulasi harga antara pihak berkepentingan.</p>
+            </div>
+
+            <!-- Kad 4: Patuh Tatacara Audit -->
+            <div data-risk="low"
+                data-detail-title="Semakan Seksyen 140: Dokumentasi Sokongan dan Jejak Audit"
+                data-detail-body="Penyimpanan invois, baucar bayaran, perjanjian, dan rekod pematuhan cukai yang lengkap membantu membuktikan tujuan perniagaan tulen dan menyokong kedudukan cukai syarikat semasa semakan audit."
+                data-detail-title-en="Section 140 Review: Supporting Documentation and Audit Trail"
+                data-detail-body-en="Maintaining complete invoices, payment vouchers, agreements, and tax compliance records helps demonstrate genuine business purpose and supports the company's tax position during an audit review."
+                class="s140-card cursor-pointer bg-[#081C15]/70 hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] border border-[#D8F3DC]/25 hover:border-white/40 p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                <span class="inline-block text-xs font-bold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m3Card4Badge">Patuh Tatacara Audit</span>
+                <h4 class="font-black text-white text-base mt-3 mb-2" data-i18n="m3Card4Title">Dokumentasi Sokongan Teratur</h4>
+                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="m3Card4Desc">Invois, perjanjian sah, dan rekod sokongan disimpan kemas bagi menyokong kedudukan cukai syarikat semasa semakan audit.</p>
+            </div>
+        </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        function isEnglishActive() {
+            return document.documentElement.lang === "en" || window.currentLang === "en";
+        }
+
+        function filterS140(riskLevel, btnElement) {
+            var level = riskLevel || "all";
+            document.querySelectorAll(".s140-filter").forEach(function (btn) {
+                btn.className = "s140-filter cursor-pointer px-3.5 py-2 rounded-xl text-slate-200 hover:text-white transition";
+            });
+
+            var activeBtn = btnElement || document.querySelector('[data-m3-filter="' + level + '"]');
+            if (activeBtn) {
+                activeBtn.className = "s140-filter cursor-pointer px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white font-black transition";
+            }
+
+            document.querySelectorAll(".s140-card").forEach(function (card) {
+                var cardRisk = card.getAttribute("data-risk");
+                card.style.display = (level === "all" || cardRisk === level) ? "block" : "none";
+            });
+        }
+
+        function handleS140CardClick(title, detail) {
+            if (typeof window.openNoteModal === "function") {
+                window.openNoteModal(title, detail);
+                return;
+            }
+            alert(title + "\n\n" + detail);
+        }
+
+        window.filterS140 = filterS140;
+        window.handleS140CardClick = handleS140CardClick;
+
+        if (!window.__m3ModuleBound) {
+            window.__m3ModuleBound = true;
+            document.addEventListener("click", function (event) {
+                var filterBtn = event.target.closest ? event.target.closest("[data-m3-filter]") : null;
+                if (filterBtn) {
+                    var level = filterBtn.getAttribute("data-m3-filter");
+                    filterS140(level, filterBtn);
+                    return;
+                }
+
+                var card = event.target.closest ? event.target.closest(".s140-card") : null;
+                if (card) {
+                    var en = isEnglishActive();
+                    var title = (en && card.getAttribute("data-detail-title-en"))
+                        ? card.getAttribute("data-detail-title-en")
+                        : (card.getAttribute("data-detail-title") || "");
+                    var detail = (en && card.getAttribute("data-detail-body-en"))
+                        ? card.getAttribute("data-detail-body-en")
+                        : (card.getAttribute("data-detail-body") || "");
+                    handleS140CardClick(title, detail);
+                }
+            });
+        }
+
+        filterS140("all", document.querySelector('[data-m3-filter="all"]'));
+    })();
+</script>
