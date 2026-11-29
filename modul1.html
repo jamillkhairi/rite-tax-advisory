@@ -1,242 +1,376 @@
-<div class="space-y-8 animate-in fade-in duration-300">
-    
-    <!-- ASYMMETRICAL BENTO TOP LAYOUT -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- BIG HERO CARD: PROFIL KORPORAT -->
-        <div class="lg:col-span-8 bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] text-white p-8 sm:p-10 rounded-[36px] shadow-2xl relative overflow-hidden flex flex-col justify-between border border-[#D8F3DC]/30 shadow-[0_0_30px_rgba(45,106,79,0.15)]">
-            <!-- Background Glow Elements -->
-            <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#2D6A4F]/30 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF4D6D]/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="space-y-6 animate-in fade-in duration-300">
 
-            <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-                <div>
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-[#FF4D6D] text-white border border-white/20 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">+YA 2023 Case</span>
-                        <span class="bg-[#2D6A4F]/60 text-[#D8F3DC] border border-[#D8F3DC]/30 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">Active Audit</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-black tracking-tight text-white" data-i18n="m1Title">Kedudukan Asas Rite Sdn Bhd</h3>
-                    <p class="text-sm text-slate-200 mt-2 font-medium" data-i18n="m1Subtitle">Analisis profil kewangan korporat & semakan pelarasan cukai.</p>
+    <!-- TOP ROW: 2 BOXES (LEFT: BASELINE POSITION & 4 MINI-BOXES | RIGHT: AUTOMATED TAX CALCULATION) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-white">
+
+        <!-- LEFT BOX: RITE SDN. BHD. BASELINE POSITION + 4 MINI-BOXES -->
+        <div class="lg:col-span-7 bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#2D6A4F]/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF4D6D]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <div class="relative z-10 pointer-events-none">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="bg-[#FF4D6D] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/20" data-i18n="m1BadgeCase">YA 2025 CASE</span>
+                    <span class="bg-emerald-950/90 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-500/30" data-i18n="m1BadgeSync">WORKING PAPER SYNCED</span>
                 </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight" data-i18n="m1Title">Rite Sdn. Bhd. Baseline Position</h2>
+                <p class="text-sm font-medium text-slate-200 mt-1" data-i18n="m1Subtitle">Summary of corporate financial position and tax adjustments for Year of Assessment 2025.</p>
             </div>
 
-            <!-- Sleek Horizontal Metric Bars -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10 pt-5 border-t border-[#D8F3DC]/20">
-                <div class="bg-[#081C15]/60 backdrop-blur-md p-5 rounded-2xl border border-[#D8F3DC]/15">
-                    <span class="text-xs font-bold text-[#D8F3DC] uppercase tracking-wider block mb-1.5" data-i18n="m1PaidUp">Modal Berbayar</span>
-                    <p class="text-xl font-black text-white">RM 1.0M</p>
-                    <span class="text-xs text-slate-200 font-medium mt-1 block" data-i18n="m1Resident">100% Pemastautin</span>
+            <!-- 4 MINI-BOXES INSIDE BASELINE POSITION BOX -->
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+                <div class="bg-[#081C15]/75 border border-[#D8F3DC]/20 p-4 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1" data-i18n="m1PaidUp">PAID-UP CAPITAL</span>
+                    <p class="text-lg sm:text-xl font-black text-white">RM 1,000,000</p>
+                    <span class="text-xs text-slate-300" data-i18n="m1Resident">Malaysian Resident Company</span>
                 </div>
 
-                <div class="bg-[#081C15]/60 backdrop-blur-md p-5 rounded-2xl border border-[#D8F3DC]/15">
-                    <span class="text-xs font-bold text-[#D8F3DC] uppercase tracking-wider block mb-1.5" data-i18n="m1Turnover">Turnover</span>
-                    <p class="text-xl font-black text-white">RM 627.0M</p>
-                    <span class="text-xs text-slate-200 font-medium mt-1 block" data-i18n="m1Sales">Jualan Luar/Dalam</span>
+                <div class="bg-[#081C15]/75 border border-[#D8F3DC]/20 p-4 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1" data-i18n="m1Turnover">TURNOVER</span>
+                    <p class="text-lg sm:text-xl font-black text-white">RM 627,000,000</p>
+                    <span class="text-xs text-slate-300" data-i18n="m1Sales">Local and Foreign Sales</span>
                 </div>
 
-                <div class="bg-[#081C15]/60 backdrop-blur-md p-5 rounded-2xl border border-[#D8F3DC]/15">
-                    <span class="text-xs font-bold text-[#D8F3DC] uppercase tracking-wider block mb-1.5" data-i18n="m1Pbt">Untung (PBT)</span>
-                    <p class="text-xl font-black text-white">RM 573.3M</p>
-                    <span class="text-xs text-slate-200 font-medium mt-1 block" data-i18n="m1Acc">Untung Akaun P&L</span>
+                <div class="bg-[#081C15]/75 border border-[#D8F3DC]/20 p-4 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1" data-i18n="m1Pbt">PROFIT BEFORE TAX</span>
+                    <p class="text-lg sm:text-xl font-black text-white">RM 573,295,000</p>
+                    <span class="text-xs text-slate-300" data-i18n="m1Acc">Net Profit Per Accounts</span>
+                </div>
+
+                <div class="bg-[#081C15]/75 border border-[#D8F3DC]/20 p-4 rounded-2xl">
+                    <span class="text-[11px] font-bold text-rose-300 uppercase tracking-wider block mb-1" data-i18n="m1DisallowedLabel">DISALLOWED EXPENSES</span>
+                    <p class="text-lg sm:text-xl font-black text-rose-300">+ RM 8,756,000</p>
+                    <span class="text-xs text-slate-300" data-i18n="m1DisallowedSub">Non-Business: -RM 258,000 | Special Deductions: -RM 136,000</span>
                 </div>
             </div>
         </div>
 
-        <!-- SIDE CARD: FORM C ENGINE QUICK LAUNCH -->
-        <div class="lg:col-span-4 bg-gradient-to-br from-[#081C15] via-[#1B4332] to-[#081C15] text-white p-8 rounded-[36px] shadow-2xl flex flex-col justify-between relative overflow-hidden border border-[#D8F3DC]/30 shadow-[0_0_30px_rgba(45,106,79,0.15)]">
-            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-[#FF4D6D]/25 rounded-full blur-2xl pointer-events-none"></div>
+        <!-- RIGHT BOX: AUTOMATED TAX CALCULATION -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#2D6A4F]/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF4D6D]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
 
-            <div class="relative z-10">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs font-bold bg-white/10 text-[#D8F3DC] px-3.5 py-1.5 rounded-full uppercase">Form C Engine</span>
-                    <span class="text-xs font-bold text-slate-200">24% Tax Rate</span>
+            <div class="relative z-10 pointer-events-none">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="bg-[#081C15]/80 text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg uppercase tracking-wider border border-[#D8F3DC]/20" data-i18n="m1EngineTag">FORM C ENGINE</span>
+                    <span class="text-xs font-bold text-[#D8F3DC]" data-i18n="m1ChargeableTag">Chargeable Income: RM 581,655,000</span>
                 </div>
-                <h4 class="text-2xl font-black text-white tracking-tight mb-3">Automated Tax Calculation</h4>
-                <p class="text-sm text-slate-200 leading-relaxed font-medium" data-i18n="m1EngineDesc">
-                    Sistem bersedia membuat pelarasan pendapatan dilaras (*Adjusted Income*) dari Keuntungan Akaun RM573,295,000.
+                <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight" data-i18n="m1EngineTitle">Automated Tax Calculation</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed" data-i18n="m1EngineDesc">
+                    Adjustments from Profit Before Tax of RM 573,295,000 to Chargeable Income of RM 581,655,000 with estimated 24% tax of RM 139,597,200 per the YA 2025 working paper.
                 </p>
             </div>
 
-            <div class="mt-6 pt-5 border-t border-[#D8F3DC]/20 relative z-10">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-xs font-bold text-slate-200 uppercase tracking-wider">JUMLAH SLT JAM</span>
-                    <span class="text-sm font-black text-[#081C15] bg-[#D8F3DC] px-3.5 py-1 rounded-full font-bold">22 Hours SLT</span>
+            <div class="relative z-20 mt-6 space-y-4">
+                <div class="flex items-center justify-between text-xs pt-3 border-t border-[#D8F3DC]/15">
+                    <span class="uppercase font-bold text-slate-300 tracking-wider" data-i18n="m1SltLabel">TOTAL SLT HOURS</span>
+                    <span class="bg-[#081C15]/80 text-white font-bold px-3 py-1 rounded-full border border-[#D8F3DC]/20" data-i18n="m1SltValue">22 SLT Hours</span>
                 </div>
-                <button onclick="loadModule('modul2', document.querySelectorAll('.nav-tab')[1])" class="w-full bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] hover:from-[#A4133C] hover:to-[#FF4D6D] text-white text-sm font-black py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2 border border-white/20">
-                    Buka Calculator →
+                <button type="button" id="m1OpenCalcBtn" data-action="open-calculator" class="relative z-20 w-full cursor-pointer bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] hover:from-[#A4133C] hover:to-[#FF4D6D] text-white text-sm font-black py-3.5 px-5 rounded-2xl transition shadow-lg border border-white/20" data-i18n="m1OpenCalc">
+                    Open Tax Calculator &rarr;
                 </button>
             </div>
         </div>
 
     </div>
 
-    <!-- DOKUMEN AUDIT & NOTA AKAUN (DENGAN COLOR GRADIENT SAMA MACAM BOX ATAS) -->
-    <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-8 sm:p-10 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl text-white relative overflow-hidden">
-        
-        <!-- Background Glow Elements -->
-        <div class="absolute -right-32 -top-32 w-96 h-96 bg-[#2D6A4F]/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-[#FF4D6D]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- BOTTOM BOX: PRIMARY AUDIT DOCUMENTS & ACCOUNT NOTES -->
+    <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl text-white relative overflow-hidden">
+        <div class="absolute -right-32 -top-32 w-96 h-96 bg-[#2D6A4F]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-[#FF4D6D]/15 rounded-full blur-3xl pointer-events-none z-0"></div>
 
-        <!-- Header & Interactive Filter Bar -->
-        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8 pb-6 border-b border-[#D8F3DC]/20">
+        <div class="relative z-10 flex flex-wrap justify-between items-end gap-4 mb-6 pb-5 border-b border-[#D8F3DC]/20">
             <div>
-                <div class="flex items-center gap-2 mb-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF4D6D] animate-pulse"></span>
-                    <span class="text-xs font-bold text-[#D8F3DC] uppercase tracking-wider">Audit Registry</span>
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight" data-i18n="m1AuditDocsTitle">Dokumen Audit Primer & Nota Akaun</h3>
-                <p class="text-sm font-medium text-slate-200 mt-1" data-i18n="m1AuditDocsDesc">Klik kad di bawah untuk membuka simulasi bukti audit & peruntukan undang-undang kes.</p>
+                <span class="text-[11px] font-bold text-[#FF8FA3] uppercase tracking-widest" data-i18n="m1RegistryTag">AUDIT RECORD &bull; YEAR OF ASSESSMENT 2025</span>
+                <h3 class="text-xl sm:text-2xl font-black text-white mt-1" data-i18n="m1AuditDocsTitle">Primary Audit Documents and Account Notes</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="m1AuditDocsDesc">Click any card to view tax adjustment details and statutory references, or filter by category and search.</p>
             </div>
 
-            <!-- Segmented Filter Pills -->
-            <div class="flex items-center gap-2 bg-[#081C15]/80 p-2 rounded-2xl border border-[#D8F3DC]/25 text-sm font-bold shrink-0">
-                <button onclick="filterAuditNotes('all', this)" class="filter-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white shadow-sm transition font-black">Semua (10)</button>
-                <button onclick="filterAuditNotes('deductible', this)" class="filter-btn px-4 py-2.5 rounded-xl text-slate-200 hover:text-white transition">Dibenarkan</button>
-                <button onclick="filterAuditNotes('tax', this)" class="filter-btn px-4 py-2.5 rounded-xl text-slate-200 hover:text-white transition">Cukai & Sekatan</button>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="text" id="m1SearchInput" data-m1-search data-i18n-placeholder="m1SearchPlaceholder" placeholder="Search note, section or public ruling..." class="px-3.5 py-2 bg-[#081C15]/80 text-white placeholder-slate-400 border border-[#D8F3DC]/25 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#FF4D6D]">
+                <button type="button" data-m1-filter="all" class="m1-filter-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white" data-i18n="m1FilterAll">All (13)</button>
+                <button type="button" data-m1-filter="exempt" class="m1-filter-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-black bg-[#081C15]/80 text-[#D8F3DC] border border-[#D8F3DC]/20" data-i18n="m1FilterExempt">Exemptions &amp; Deductions</button>
+                <button type="button" data-m1-filter="disallow" class="m1-filter-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-black bg-[#081C15]/80 text-[#D8F3DC] border border-[#D8F3DC]/20" data-i18n="m1FilterDisallow">Disallowed &amp; Restrictions</button>
             </div>
         </div>
 
-        <!-- Dynamic Staggered Grid -->
-        <div id="auditGridContainer" class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Nota 1 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 1: Dividen & Faedah Pinjaman', currentLang === 'en' ? 'Dividends of RM178k from local companies are tax-exempt. Loan interest of RM1.5M for share investments is disallowed under s.33(1)(a) as it is not for business income generation.' : 'Dividen RM178k dari syarikat tempatan (Pengecualian Cukai). Belanja faedah pinjaman saham RM1.5M dilarang di bawah Seksyen 33(1)(a) kerana bukan untuk menghasilkan pendapatan perniagaan.')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 1</span>
-                        <span class="text-xs font-semibold text-rose-300 bg-rose-950/80 px-3 py-1 rounded-lg border border-rose-500/30">s.33(1)(a) Non-deductible</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Dividen & Faedah Pinjaman</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Dividen RM178k | Belanja Faedah RM1.5M</p>
+        <div id="m1NotesGrid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Note 1 -->
+            <button type="button" data-cat="exempt disallow"
+                data-note-title="Note 1: Dividend Income and Share Loan Interest"
+                data-note-body="Dividend income of RM 178,000 is tax-exempt under Paragraph 12, Schedule 6. Loan interest charges for share investment of RM 1,500,000 are disallowed and added back under Section 33(1)(a) and Section 33(2) of the Income Tax Act 1967."
+                data-note-title-ms="Nota 1: Pendapatan Dividen dan Faedah Pinjaman Saham"
+                data-note-body-ms="Pendapatan dividen sebanyak RM 178,000 dikecualikan cukai di bawah Perenggan 12, Jadual 6. Caj faedah pinjaman bagi pelaburan saham sebanyak RM 1,500,000 tidak dibenarkan dan ditambah balik di bawah Seksyen 33(1)(a) dan Seksyen 33(2) Akta Cukai Pendapatan 1967."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note1Tag">Note 1</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note1Ref">Sch. 6 Para 12 / s.33(1)(a)</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note1Title">Dividend and Share Loan Interest</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note1Sub">Dividend RM 178,000 (Exempt) | Interest RM 1,500,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 2 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 2: Belanja Pembaikan & Naik Taraf Kilang', currentLang === 'en' ? 'Factory roof repairs of RM120k are allowable (Revenue expense s.33(1)(d)). Covered corridor construction of RM85k is disallowed as capital expenditure (Capital expense s.39(1)(c)).' : 'Pembaikan bumbung kilang RM120k dibenarkan (Revenue expense s.33(1)(d)). Pembinaan koridor bertutup RM85k dilarang kerana merupakan perbelanjaan modal (Capital expense s.39(1)(c)).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 2</span>
-                        <span class="text-xs font-semibold text-amber-300 bg-amber-950/80 px-3 py-1 rounded-lg border border-amber-500/30">s.33 / s.39 Capital</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Pembaikan & Naik Taraf Kilang</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Bumbung RM120k | Koridor RM85k</p>
+            <!-- Note 2 -->
+            <button type="button" data-cat="exempt disallow"
+                data-note-title="Note 2: Land Disposal and Capital Expenditure"
+                data-note-body="Gain on land disposal of RM 80,000 is excluded from business income and referred to the Real Property Gains Tax (RPGT) Act. Covered corridor construction of RM 85,000 is added back as capital expenditure."
+                data-note-title-ms="Nota 2: Pelupusan Tanah dan Perbelanjaan Modal"
+                data-note-body-ms="Keuntungan daripada pelupusan tanah sebanyak RM 80,000 dikecualikan daripada pendapatan perniagaan dan dirujuk di bawah Akta Cukai Keuntungan Harta Tanah (CKHT). Pembinaan koridor berbumbung sebanyak RM 85,000 ditambah balik sebagai perbelanjaan modal."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note2Tag">Note 2</span>
+                    <span class="font-mono text-amber-300" data-i18n="m1Note2Ref">RPGT / s.39(1)(c)</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note2Title">Land Disposal and Capital Assets</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note2Sub">Land Gain RM 80,000 (Deduct) | Corridor RM 85,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 3 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 3: Untung/Rugi Forex', currentLang === 'en' ? 'Realised forex loss of RM45k on raw material purchases is allowable (s.33(1)). Unrealised forex loss of RM60k is disallowed in tax computation (PR 12/2019).' : 'Rugi forex direalisasi (*realised*) RM45k atas pembelian bahan mentah dibenarkan (s.33(1)). Rugi forex belum direalisasi (*unrealised*) RM60k dilarang dalam pelarasan cukai (PR 12/2019).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 3</span>
-                        <span class="text-xs font-semibold text-teal-300 bg-teal-950/80 px-3 py-1 rounded-lg border border-teal-500/30">PR 12/2019 Forex</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Pertukaran Mata Wang Asing</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Realised RM45k | Unrealised RM60k</p>
+            <!-- Note 3 -->
+            <button type="button" data-cat="exempt"
+                data-note-title="Note 3: Spoiled Raw Materials Cost"
+                data-note-body="Cost of spoiled raw materials in cost of sales is allowable as a deduction under Section 33(1) (no add-back)."
+                data-note-title-ms="Nota 3: Kos Bahan Mentah Rosak"
+                data-note-body-ms="Kos bahan mentah yang rosak dalam kos jualan dibenarkan sebagai potongan di bawah Seksyen 33(1) (tiada tambah balik)."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note3Tag">Note 3</span>
+                    <span class="font-mono text-emerald-300" data-i18n="m1Note3Ref">s.33(1) Allowable</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note3Title">Spoiled Raw Materials Cost</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note3Sub">Allowable under s.33(1) (No Add-back)</p>
+            </button>
 
-            <!-- Nota 4 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 4: Pemasaran & Pengiklanan', currentLang === 'en' ? 'German Engineer fee RM30k (WHT s.109B not deducted = Disallowed s.39(1)(r)), Compensation RM28k (Allowable), Condolence UC RM35k (Non-deductible s.39(1)(l)).' : 'Fi Jurutera Jerman RM30k (Cukai Pegangan s.109B tak dipotong = Disallowed s.39(1)(r)), Pampasan RM28k (Dibenarkan), UC Takziah RM35k (Non-deductible s.39(1)(l)).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 4</span>
-                        <span class="text-xs font-semibold text-orange-300 bg-orange-950/80 px-3 py-1 rounded-lg border border-orange-500/30">Withholding Tax s.109B</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Pemasaran & Pengiklanan</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Fi Jerman RM30k | Takziah RM35k</p>
+            <!-- Note 4 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Note 4: Marketing and Advertising"
+                data-note-body="German chemical engineer fee of RM 30,000 (without Section 109B withholding tax) is added back under Section 4A(ii), Section 15A, Section 109B, Section 39(1)(j) and Public Ruling 10/2019. Condolence notice of RM 35,000 is added back under Section 33(1) and Section 39(1)(b). Compensation for spoiled goods to traders and recruitment advertisements are allowable."
+                data-note-title-ms="Nota 4: Pemasaran dan Pengiklanan"
+                data-note-body-ms="Fi jurutera kimia Jerman sebanyak RM 30,000 (tanpa cukai pegangan Seksyen 109B) ditambah balik di bawah Seksyen 4A(ii), Seksyen 15A, Seksyen 109B, Seksyen 39(1)(j) dan Ketetapan Umum 10/2019. Iklan takziah sebanyak RM 35,000 ditambah balik di bawah Seksyen 33(1) dan Seksyen 39(1)(b). Ganti rugi barang rosak kepada peniaga dan iklan pengambilan pekerja dibenarkan."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note4Tag">Note 4</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note4Ref">s.109B / s.39(1)(j) / s.39(1)(b)</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note4Title">Marketing and Advertising</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note4Sub">Germany RM 30,000 + Condolence RM 35,000 = +RM 65,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 5 -->
-            <div data-category="deductible" onclick="showAuditDetail('Nota 5: Hutang Lapuk & Ragu', currentLang === 'en' ? 'Write-off of RM4M trade debt from China supplier is allowable under s.34(2). Loan of RM500k to competitor company is disallowed as non-trade debt.' : 'Hapus kira hutang perdagangan RM4M pembekal China dibenarkan (s.34(2)). Pinjaman kepada syarikat pesaing RM500k dilarang kerana merupakan hutang bukan perdagangan.')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 5</span>
-                        <span class="text-xs font-semibold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-lg border border-emerald-500/30">s.34(2) Bad Debts</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Hutang Lapuk & Ragu</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Hutang China RM4.0M | Pinjaman RM500k</p>
+            <!-- Note 5 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Note 5: Bad Debts and Doubtful Debts"
+                data-note-body="Bad debt taken over from a competitor of RM 815,000 and Chinese supplier advance written off of RM 4,000,000 are added back (total +RM 4,815,000) under Section 34(2), Section 34(3), Section 39(1)(c) and Public Ruling 4/2019. Increase in qualifying specific doubtful debt allowance is allowable under Section 34(2)."
+                data-note-title-ms="Nota 5: Hutang Lapuk dan Hutang Ragu"
+                data-note-body-ms="Hutang lapuk yang diambil alih daripada pesaing sebanyak RM 815,000 dan pendahuluan pembekal China yang dihapus kira sebanyak RM 4,000,000 ditambah balik (jumlah +RM 4,815,000) di bawah Seksyen 34(2), Seksyen 34(3), Seksyen 39(1)(c) dan Ketetapan Umum 4/2019. Peningkatan peruntukan hutang ragu khusus yang layak dibenarkan di bawah Seksyen 34(2)."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note5Tag">Note 5</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note5Ref">PR 4/2019 &bull; s.34 / s.39</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note5Title">Bad Debts and Doubtful Debts</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note5Sub">China RM 4,000,000 + Competitor RM 815,000 = +RM 4,815,000</p>
+            </button>
 
-            <!-- Nota 8 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 8: Hiburan Korporat', currentLang === 'en' ? 'Customer entertainment of RM207k adjusted with 50% deduction (s.39(1)(l)). Employee annual dinner of RM293k is 100% tax deductible (PR 4/2015).' : 'Hiburan pelanggan RM207k dilaras 50% potongan (s.39(1)(l)). Keraian Annual Dinner pekerja RM293k layak 100% potongan cukai (PR 4/2015).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 8</span>
-                        <span class="text-xs font-semibold text-[#D8F3DC] bg-black/50 px-3 py-1 rounded-lg border border-[#D8F3DC]/20">PR 4/2015 50% Cap</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Perbelanjaan Hiburan</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Pelanggan RM207k | Dinner RM293k</p>
+            <!-- Note 6 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Note 6: Commission and Software Royalty"
+                data-note-body="Software design fee paid to an Indian IT company of RM 300,000 (without Section 109 withholding tax) is added back under Section 2, Section 4(d), Section 15, Section 109 and Section 39(1)(f). Commission to local traders is allowable under Section 33(1)."
+                data-note-title-ms="Nota 6: Komisen dan Royalti Perisian"
+                data-note-body-ms="Fi reka bentuk perisian yang dibayar kepada syarikat IT India sebanyak RM 300,000 (tanpa cukai pegangan Seksyen 109) ditambah balik di bawah Seksyen 2, Seksyen 4(d), Seksyen 15, Seksyen 109 dan Seksyen 39(1)(f). Komisen kepada peniaga tempatan dibenarkan di bawah Seksyen 33(1)."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note6Tag">Note 6</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note6Ref">s.109 / s.39(1)(f)</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note6Title">Commission and Software Royalty</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note6Sub">India IT Software Fee RM 300,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 11 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 11: Caj Pajakan Kenderaan Motor', currentLang === 'en' ? 'Commercial lorry RM140k (Full deduction). Car 1 (Cost > RM150k) restricted under s.39(1)(k) cap RM50,000. Car 2 (Cost <= RM150k) restricted cap RM100,000 (PR 3/2017).' : 'Lori komersial RM140k (Full deduction). Kereta 1 (Kos > RM150k) disekat di bawah s.39(1)(k) cap RM50,000. Kereta 2 (Kos ≤ RM150k) disekat cap RM100,000 (PR 3/2017).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 11</span>
-                        <span class="text-xs font-semibold text-sky-300 bg-sky-950/80 px-3 py-1 rounded-lg border border-sky-500/30">s.39(1)(k) Cap RM50k</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Pajakan Kenderaan Motor</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Lori RM140k | Kereta 1 & 2 RM110k</p>
+            <!-- Note 7 -->
+            <button type="button" data-cat="disallow"
+                data-note-title="Note 7: Depreciation"
+                data-note-body="Accounting depreciation of RM 1,250,000 is added back and referred to the Capital Allowance computation."
+                data-note-title-ms="Nota 7: Susut Nilai"
+                data-note-body-ms="Susut nilai perakaunan sebanyak RM 1,250,000 ditambah balik dan dirujuk kepada pengiraan Elaun Modal."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note7Tag">Note 7</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note7Ref">Capital Allowance</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note7Title">Depreciation</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note7Sub">Depreciation RM 1,250,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 13 -->
-            <div data-category="deductible" onclick="showAuditDetail('Nota 13: Pengurusan Remunerasi', currentLang === 'en' ? 'Salary of 4 OKU employees RM128k eligible for Double Deduction (s.34(4)). Cash loss from ex-director breach of trust RM230k is disallowed (s.39(1)).' : 'Gaji 4 pekerja OKU RM128k layak Potongan Berganda (Double Deduction s.34(4)). Kehilangan tunai pecah amanah bekas pengarah RM230k dilarang (s.39(1)).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 13</span>
-                        <span class="text-xs font-semibold text-emerald-300 bg-emerald-950/80 px-3 py-1 rounded-lg border border-emerald-500/30">Double Deduction OKU</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Pengurusan Remunerasi</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Pekerja OKU RM128k | Pecah Amanah RM230k</p>
+            <!-- Note 8 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Note 8: Entertainment Expenses"
+                data-note-body="Sales team entertainment expenses of RM 140,000 are added back under Section 18, Section 39(1)(l) and Public Ruling 4/2015, while sales supervisor team expenses in Vietnam, staff annual dinner, staff family day and qualifying sales-related entertainment are reviewed under the relevant provisions."
+                data-note-title-ms="Nota 8: Perbelanjaan Hiburan"
+                data-note-body-ms="Perbelanjaan hiburan pasukan jualan sebanyak RM 140,000 ditambah balik di bawah Seksyen 18, Seksyen 39(1)(l) dan Ketetapan Umum 4/2015, manakala perbelanjaan pasukan penyelia jualan di Vietnam, makan malam tahunan staf, hari keluarga staf dan hiburan berkaitan jualan yang layak disemak di bawah peruntukan berkaitan."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note8Tag">Note 8</span>
+                    <span class="font-mono text-purple-300" data-i18n="m1Note8Ref">PR 4/2015 &bull; s.39(1)(l)</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note8Title">Entertainment Expenses</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note8Sub">Sales Team Entertainment RM 140,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 15 -->
-            <div data-category="tax" onclick="showAuditDetail('Nota 15: Fi Bantuan Teknikal Sweden', currentLang === 'en' ? 'Swedish company technology assistance RM230k (Fee RM219k, Travel & Hotel RM11k). 10% Withholding Tax s.109B deduction must be remitted before being allowed.' : 'Syarikat Sweden beri bantuan teknologi RM230k (Fi RM219k, Tambang & Hotel RM11k). Pemotongan Cukai Pegangan 10% s.109B perlu dijelaskan sebelum dibenarkan.')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 15</span>
-                        <span class="text-xs font-semibold text-purple-300 bg-purple-950/80 px-3 py-1 rounded-lg border border-purple-500/30">Non-Resident Fee s.109B</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Bantuan Teknikal Sweden</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Fi RM219k + Perjalanan RM11k = RM230k</p>
+            <!-- Note 9 -->
+            <button type="button" data-cat="disallow"
+                data-note-title="Note 9: Net Foreign Exchange Adjustment"
+                data-note-body="Net foreign exchange adjustment of RM 13,000 is added back under Section 4(a), Section 33(1), Section 39(1)(c) and Public Ruling 12/2019."
+                data-note-title-ms="Nota 9: Pelarasan Tukaran Mata Wang Asing Bersih"
+                data-note-body-ms="Pelarasan tukaran mata wang asing bersih sebanyak RM 13,000 ditambah balik di bawah Seksyen 4(a), Seksyen 33(1), Seksyen 39(1)(c) dan Ketetapan Umum 12/2019."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note9Tag">Note 9</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note9Ref">PR 12/2019</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note9Title">Net Foreign Exchange Adjustment</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note9Sub">Forex Adjustment RM 13,000 (Add-back)</p>
+            </button>
 
-            <!-- Nota 17 -->
-            <div data-category="deductible" onclick="showAuditDetail('Nota 17: Sumbangan & Derma Korporat', currentLang === 'en' ? 'Orphanage education community project contribution RM8k (Allowable under s.44(11C)). Approved institution donation RM2k eligible for 10% limit relief s.44(6).' : 'Sumbangan projek komuniti pendidikan anak yatim RM8k (Dibenarkan bawah s.44(11C)). Derma institusi diluluskan RM2k layak pelepasan terhad 10% s.44(6).')" class="audit-card cursor-pointer bg-[#081C15]/70 backdrop-blur-md hover:bg-gradient-to-br hover:from-[#FF4D6D] hover:to-[#A4133C] group p-6 sm:p-7 rounded-3xl border border-[#D8F3DC]/25 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold bg-[#1B4332] group-hover:bg-white group-hover:text-[#081C15] text-[#D8F3DC] px-3.5 py-1.5 rounded-xl shadow-xs transition border border-[#D8F3DC]/20">Nota 17</span>
-                        <span class="text-xs font-semibold text-teal-300 bg-teal-950/80 px-3 py-1 rounded-lg border border-teal-500/30">s.44(6) Relief</span>
-                    </div>
-                    <h4 class="font-black text-white group-hover:text-white text-lg transition tracking-tight mb-2">Sumbangan & Derma Korporat</h4>
-                    <p class="text-sm text-slate-300 group-hover:text-slate-100 font-medium leading-relaxed">Projek Komuniti RM8k | Institusi RM2k</p>
+            <!-- Note 10 -->
+            <button type="button" data-cat="exempt"
+                data-note-title="Note 10: Freight and Insurance"
+                data-note-body="Export cargo insurance with a local insurer as well as freight and insurance to foreign carriers are allowable as single deductions under Section 33(1) (no add-back)."
+                data-note-title-ms="Nota 10: Pengangkutan dan Insurans"
+                data-note-body-ms="Insurans kargo eksport dengan penanggung insurans tempatan serta pengangkutan dan insurans kepada pengangkut luar negara dibenarkan sebagai potongan tunggal di bawah Seksyen 33(1) (tiada tambah balik)."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note10Tag">Note 10</span>
+                    <span class="font-mono text-emerald-300" data-i18n="m1Note10Ref">s.33(1) Allowable</span>
                 </div>
-            </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note10Title">Freight and Insurance</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note10Sub">Export Insurance and Foreign Freight (Allowable)</p>
+            </button>
 
+            <!-- Notes 11 & 12 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Notes 11 and 12: Vehicle Lease and Traffic Fines"
+                data-note-body="Car 1 lease charges of RM 30,000 are added back under Section 39(1)(k) and traffic fines and compounds of RM 20,000 are added back under Section 33(1) and Section 39(1)(b) (total +RM 50,000). Commercial lorries and qualifying vehicle repairs, road tax and insurance are allowable."
+                data-note-title-ms="Nota 11 dan 12: Pajakan Kenderaan dan Saman Trafik"
+                data-note-body-ms="Caj pajakan Kereta 1 sebanyak RM 30,000 ditambah balik di bawah Seksyen 39(1)(k) dan saman serta kompaun trafik sebanyak RM 20,000 ditambah balik di bawah Seksyen 33(1) dan Seksyen 39(1)(b) (jumlah +RM 50,000). Lori komersial serta pembaikan kenderaan, cukai jalan dan insurans yang layak dibenarkan."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note11_12Tag">Notes 11 &amp; 12</span>
+                    <span class="font-mono text-rose-300" data-i18n="m1Note11_12Ref">s.39(1)(k) / s.39(1)(b)</span>
+                </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note11_12Title">Vehicles and Traffic Fines</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note11_12Sub">Car 1 RM 30,000 + Fines RM 20,000 = +RM 50,000</p>
+            </button>
+
+            <!-- Notes 13, 14 & 15 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Notes 13, 14 and 15: Embezzlement, Storehouse Repair and Technical Assistance"
+                data-note-body="Embezzlement by former director of RM 230,000 is added back under Section 33(1) and Public Ruling 4/2012; advance for storehouse repair of RM 85,000 (work commenced 6 January 2026) is added back; and Swedish technical assistance fee of RM 219,000 plus airfare/travelling of RM 9,000 (total RM 228,000 without Section 109B withholding tax) are added back under Section 4A(ii), Section 15A, Section 109B, Section 39(1)(j) and Public Ruling 10/2019 (total add-back +RM 543,000). Salary for disabled employees of RM 128,000 qualifies for double deduction under Section 34."
+                data-note-title-ms="Nota 13, 14 dan 15: Pecah Amanah, Pembaikan Stor dan Bantuan Teknikal"
+                data-note-body-ms="Pecah amanah oleh bekas pengarah sebanyak RM 230,000 ditambah balik di bawah Seksyen 33(1) dan Ketetapan Umum 4/2012; pendahuluan pembaikan stor sebanyak RM 85,000 (kerja bermula 6 Januari 2026) ditambah balik; dan fi bantuan teknikal Sweden sebanyak RM 219,000 serta tambang perjalanan sebanyak RM 9,000 (jumlah RM 228,000 tanpa cukai pegangan Seksyen 109B) ditambah balik di bawah Seksyen 4A(ii), Seksyen 15A, Seksyen 109B, Seksyen 39(1)(j) dan Ketetapan Umum 10/2019 (jumlah tambah balik +RM 543,000). Gaji pekerja kurang upaya sebanyak RM 128,000 layak mendapat potongan berganda di bawah Seksyen 34."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note13_15Tag">Notes 13&ndash;15</span>
+                    <span class="font-mono text-emerald-300" data-i18n="m1Note13_15Ref">s.109B / PR 4/2012 / s.34</span>
+                </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note13_15Title">Staff, Storehouse and Technical Assistance</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note13_15Sub">Add-back RM 543,000 | OKU Double Deduction RM 128,000</p>
+            </button>
+
+            <!-- Notes 16 & 17 -->
+            <button type="button" data-cat="disallow exempt"
+                data-note-title="Notes 16 and 17: Professional Fees and Donations"
+                data-note-body="Disallowed professional fees of RM 40,000 (trademark registration RM 24,000, director removal RM 4,000 and shareholding structure advice RM 12,000) plus initial donations of RM 10,000 are added back (total +RM 50,000). Special deductions: approved community or education project of RM 8,000 under Section 34(6)(h) and cash donation of RM 2,000 under Section 44(6)."
+                data-note-title-ms="Nota 16 dan 17: Fi Profesional dan Derma"
+                data-note-body-ms="Fi profesional tidak dibenarkan sebanyak RM 40,000 (pendaftaran cap dagangan RM 24,000, pemberhentian pengarah RM 4,000 dan nasihat struktur pegangan saham RM 12,000) ditambah derma awal sebanyak RM 10,000 ditambah balik (jumlah +RM 50,000). Potongan khas: projek komuniti atau pendidikan diluluskan sebanyak RM 8,000 di bawah Seksyen 34(6)(h) dan derma tunai sebanyak RM 2,000 di bawah Seksyen 44(6)."
+                class="m1-note-card text-left cursor-pointer bg-[#081C15]/65 hover:bg-[#081C15] p-5 rounded-2xl border border-[#D8F3DC]/20 hover:border-white/40 transition">
+                <div class="flex justify-between items-center text-xs font-bold mb-2">
+                    <span class="text-[#D8F3DC]" data-i18n="m1Note16_17Tag">Notes 16 &amp; 17</span>
+                    <span class="font-mono text-emerald-300" data-i18n="m1Note16_17Ref">s.39(1)(c) / s.34(6)(h) / s.44(6)</span>
+                </div>
+                <h4 class="font-black text-white text-sm mb-1" data-i18n="m1Note16_17Title">Professional Fees and Donations</h4>
+                <p class="text-xs text-slate-300" data-i18n="m1Note16_17Sub">Add-back RM 50,000 | Deduct s.34(6)(h) RM 8,000 &amp; s.44(6) RM 2,000</p>
+            </button>
         </div>
     </div>
+
 </div>
 
 <script>
-    function filterAuditNotes(category, btnElement) {
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.className = "filter-btn px-4 py-2.5 rounded-xl text-slate-300 hover:text-white transition";
-        });
-        btnElement.className = "filter-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white shadow-sm transition font-black";
+    (function () {
+        window.__m1ActiveCat = "all";
 
-        const cards = document.querySelectorAll('.audit-card');
-        cards.forEach(card => {
-            if (category === 'all' || card.getAttribute('data-category') === category) {
-                card.style.display = "flex";
-            } else {
-                card.style.display = "none";
-            }
-        });
-    }
+        function isMalayActive() {
+            return document.documentElement.lang === "ms" || window.currentLang === "ms";
+        }
+
+        function setActiveFilterButton(cat) {
+            document.querySelectorAll(".m1-filter-btn").forEach(function (btn) {
+                var isSelected = (btn.getAttribute("data-m1-filter") || "all") === cat;
+                btn.className = isSelected
+                    ? "m1-filter-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] text-white"
+                    : "m1-filter-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-black bg-[#081C15]/80 text-[#D8F3DC] border border-[#D8F3DC]/20";
+            });
+        }
+
+        function applyM1Filters() {
+            var searchEl = document.getElementById("m1SearchInput");
+            var query = searchEl ? searchEl.value.trim().toLowerCase() : "";
+            var cards = document.querySelectorAll(".m1-note-card");
+
+            cards.forEach(function (card) {
+                var cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+                var catOk = window.__m1ActiveCat === "all" || cats.indexOf(window.__m1ActiveCat) !== -1;
+                var textOk = !query || (card.innerText || "").toLowerCase().indexOf(query) !== -1;
+                card.style.display = (catOk && textOk) ? "" : "none";
+            });
+        }
+
+        function resetM1FilterState() {
+            window.__m1ActiveCat = "all";
+            setActiveFilterButton("all");
+            var searchEl = document.getElementById("m1SearchInput");
+            if (searchEl) searchEl.value = "";
+            applyM1Filters();
+        }
+
+        if (!window.__m1ModuleBound) {
+            window.__m1ModuleBound = true;
+
+            document.addEventListener("click", function (event) {
+                var filterBtn = event.target.closest ? event.target.closest(".m1-filter-btn") : null;
+                if (filterBtn) {
+                    window.__m1ActiveCat = filterBtn.getAttribute("data-m1-filter") || "all";
+                    setActiveFilterButton(window.__m1ActiveCat);
+                    applyM1Filters();
+                    return;
+                }
+
+                var noteCard = event.target.closest ? event.target.closest(".m1-note-card") : null;
+                if (noteCard) {
+                    var ms = isMalayActive();
+                    var title = (ms && noteCard.getAttribute("data-note-title-ms"))
+                        ? noteCard.getAttribute("data-note-title-ms")
+                        : (noteCard.getAttribute("data-note-title") || "");
+                    var body = (ms && noteCard.getAttribute("data-note-body-ms"))
+                        ? noteCard.getAttribute("data-note-body-ms")
+                        : (noteCard.getAttribute("data-note-body") || "");
+
+                    if (typeof window.openNoteModal === "function") {
+                        window.openNoteModal(title, body);
+                    } else if (typeof window.showAuditDetail === "function") {
+                        window.showAuditDetail(title, body);
+                    } else {
+                        alert(title + "\n\n" + body);
+                    }
+                }
+            });
+
+            document.addEventListener("input", function (event) {
+                if (event.target && event.target.id === "m1SearchInput") {
+                    applyM1Filters();
+                }
+            });
+        }
+
+        resetM1FilterState();
+    })();
 </script>
