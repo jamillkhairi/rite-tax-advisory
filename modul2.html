@@ -1,7 +1,1624 @@
-<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-    <h2 class="text-2xl font-bold mb-2">Modul 2: Dynamic Form C Optimization Calculator</h2>
-    <p class="text-gray-600 mb-4">Enjin pengiraan cukai secara langsung (Side-by-Side Comparison).</p>
-    <div class="p-4 bg-gray-50 border rounded text-sm text-gray-500">
-        [Draft Space: Enjin kalkulator Form C akan diletakkan di sini]
+<div class="space-y-6 animate-in fade-in duration-300">
+    
+    <!-- MODULE 2 HEADER -->
+    <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl flex flex-wrap justify-between items-center gap-4 text-white relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#2D6A4F]/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#FF4D6D]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+        <div class="relative z-10 pointer-events-none">
+            <span class="bg-[#FF4D6D] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-white/20" data-i18n="m2Badge">YA 2025 Computation</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-2" data-i18n="m2Title">Form C Tax Calculator Engine</h2>
+            <p class="text-sm font-medium text-slate-200 mt-1" data-i18n="m2Desc">Tax adjustment simulation for Rite Sdn. Bhd. for Year of Assessment 2025 based on P&amp;L accounts and working paper (all amounts in full Ringgit Malaysia).</p>
+        </div>
+        <div class="relative z-20 flex flex-wrap items-center gap-3">
+            <button type="button" id="m2OpenMasterBtn" data-m2-action="open-master" class="cursor-pointer bg-gradient-to-r from-[#FF4D6D] to-[#A4133C] hover:from-[#A4133C] hover:to-[#FF4D6D] text-white text-sm font-black px-5 py-3 rounded-2xl transition shadow-md border border-white/20" data-i18n="m2OpenMaster">
+                Open Master Tax Schedule &rarr;
+            </button>
+            <div class="bg-[#081C15]/80 text-[#D8F3DC] px-4 py-3 rounded-2xl text-xs font-bold border border-[#D8F3DC]/20 backdrop-blur-md">
+                <span data-i18n="m2Rate">Corporate Tax Rate: 24%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE METRICS SUMMARY -->
+    <div id="m2MetricsAnchor" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-white">
+        <div class="bg-[#1B4332]/90 border border-[#D8F3DC]/25 p-5 rounded-3xl shadow-lg">
+            <span class="text-xs font-bold text-[#D8F3DC] uppercase tracking-wider block mb-1" data-i18n="m2MetricPbtLabel">Profit Before Tax</span>
+            <p class="text-xl font-black text-white">RM 573,295,000</p>
+            <span class="text-xs text-slate-300" data-i18n="m2MetricPbtSub">Net Profit Before Tax Base</span>
+        </div>
+
+        <div class="bg-[#1B4332]/90 border border-[#D8F3DC]/25 p-5 rounded-3xl shadow-lg">
+            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider block mb-1" data-i18n="m2MetricAddLabel">Active Add-backs</span>
+            <p id="m2TotalAddBack" class="text-xl font-black text-emerald-300">+ RM 8,756,000</p>
+            <span class="text-xs text-slate-300" data-i18n="m2MetricAddSub">Disallowed Expenses</span>
+        </div>
+
+        <div class="bg-[#1B4332]/90 border border-[#D8F3DC]/25 p-5 rounded-3xl shadow-lg">
+            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider block mb-1" data-i18n="m2MetricChargeLabel">Chargeable Income</span>
+            <p id="m2ChargeableIncome" class="text-xl font-black text-emerald-300">RM 581,655,000</p>
+            <span class="text-xs text-slate-300" data-i18n="m2MetricChargeSub">After Full Working Paper Adjustments</span>
+        </div>
+
+        <div class="bg-[#1B4332]/90 border border-[#D8F3DC]/25 p-5 rounded-3xl shadow-lg">
+            <span class="text-xs font-bold text-[#FF8FA3] uppercase tracking-wider block mb-1" data-i18n="m2MetricTaxLabel">Estimated Tax (24%)</span>
+            <p id="m2EstimatedTax" class="text-xl font-black text-[#FF8FA3]">RM 139,597,200</p>
+            <span class="text-xs text-slate-300" data-i18n="m2MetricTaxSub">Corporate Tax at 24% Rate</span>
+        </div>
+    </div>
+
+    <!-- ALIGNED FLOATING LIVE TAX SUMMARY BAR -->
+    <div id="m2StickySummaryBar" class="hidden fixed top-[78px] z-40 pointer-events-auto bg-gradient-to-r from-[#FF4D6D] via-[#C9184A] to-[#A4133C] backdrop-blur-xl border border-[#FFB3C1]/50 rounded-2xl px-4 sm:px-5 py-2.5 shadow-2xl text-white">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse shrink-0"></span>
+                <span id="m2StickyLabel" class="text-xs font-black uppercase tracking-wider text-white truncate">Live Tax Summary</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+                <div id="m2StickyAddWrap" class="bg-[#590D22]/65 border border-white/25 px-3 py-1 rounded-xl transition-all duration-300">
+                    <span id="m2StickyAddLabel" class="text-emerald-200 font-bold mr-1">Add-backs:</span>
+                    <span id="m2StickyAddBack" class="font-black text-emerald-200">+ RM 8,756,000</span>
+                </div>
+
+                <div id="m2StickyChargeWrap" class="bg-[#590D22]/65 border border-white/25 px-3 py-1 rounded-xl transition-all duration-300">
+                    <span id="m2StickyChargeLabel" class="text-[#D8F3DC] font-bold mr-1">Chargeable:</span>
+                    <span id="m2StickyChargeable" class="font-black text-[#D8F3DC]">RM 581,655,000</span>
+                </div>
+
+                <div id="m2StickyTaxWrap" class="bg-[#081C15]/75 border border-white/30 px-3 py-1 rounded-xl transition-all duration-300">
+                    <span id="m2StickyTaxLabel" class="text-[#FFB3C1] font-bold mr-1">Tax (24%):</span>
+                    <span id="m2StickyTax" class="font-black text-white">RM 139,597,200</span>
+                </div>
+
+                <button type="button" data-m2-action="reset-sim" class="cursor-pointer bg-white hover:bg-[#FFE5EC] text-[#A4133C] text-xs font-black px-3 py-1 rounded-xl shadow transition">
+                    <span id="m2StickyResetLabel">Reset</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN COMPUTATION TABLE -->
+    <div id="m2TableCard" class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] backdrop-blur-xl p-6 sm:p-8 rounded-[36px] border border-[#D8F3DC]/30 shadow-2xl overflow-hidden text-white relative">
+        <div class="absolute -right-32 -top-32 w-96 h-96 bg-[#2D6A4F]/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-[#FF4D6D]/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+        <div class="relative z-10 flex flex-wrap justify-between items-center gap-3 mb-5">
+            <div>
+                <h3 class="text-lg sm:text-xl font-black text-white" data-i18n="m2TableTitle">Rite Sdn. Bhd. Tax Adjustment Summary Table (YA 2025)</h3>
+                <p id="m2FormulaSummary" class="text-xs text-slate-300 mt-1">Profit Before Tax RM 573,295,000 - Non-Business RM 258,000 + Add-backs RM 8,756,000 - Special/Double Deductions RM 136,000 - Section 44(6) RM 2,000 = RM 581,655,000</p>
+                <p class="text-[11px] text-[#D8F3DC]/80 mt-1" data-i18n="m2TableTip">Tip: Click any Note # to view working paper basis, or click any Act / PR reference to inspect statutory details.</p>
+            </div>
+            <button type="button" id="m2ResetBtn" data-m2-action="reset-sim" class="cursor-pointer bg-[#081C15]/80 hover:bg-[#718355] text-[#D8F3DC] text-xs font-bold px-4 py-2 rounded-xl border border-[#D8F3DC]/25 transition" data-i18n="m2ResetBtn">
+                Reset Default Adjustments
+            </button>
+        </div>
+
+        <!-- SPACER SO FIXED BAR DOES NOT OVERLAP TABLE ROWS -->
+        <div id="m2StickySpacer" class="h-0 transition-all duration-150 pointer-events-none"></div>
+        
+        <div class="relative z-10 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-[#081C15]/80 text-[#D8F3DC] uppercase tracking-wider border-b border-[#D8F3DC]/20 text-xs">
+                        <th class="p-3.5 rounded-l-xl font-black w-14 text-center whitespace-nowrap" data-i18n="thActive">Active</th>
+                        <th class="p-3.5 font-black" data-i18n="thItem">Item and Account Detail</th>
+                        <th class="p-3.5 font-black text-center w-24 whitespace-nowrap" data-i18n="thRef">Note Ref</th>
+                        <th class="p-3.5 font-black min-w-[185px]" data-i18n="thRevProvision">Rev / Provision</th>
+                        <th class="p-3.5 font-black text-right whitespace-nowrap" data-i18n="thSubAmount">Sub-Amount (RM)</th>
+                        <th class="p-3.5 font-black text-right whitespace-nowrap" data-i18n="thAmount">Amount (RM)</th>
+                        <th class="p-3.5 rounded-r-xl font-black text-center whitespace-nowrap min-w-[185px]" data-i18n="thStatus">Adjustment Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#D8F3DC]/15 font-medium text-slate-100">
+                    <!-- 1. NET PROFIT BEFORE TAXATION -->
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center text-[#D8F3DC] font-black whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 font-bold text-white" data-i18n="row1Item">Net Profit Before Taxation</td>
+                        <td class="p-4 text-center font-mono text-xs text-[#D8F3DC] whitespace-nowrap" data-i18n="m2Row1Ref">P&amp;L Account</td>
+                        <td class="p-4 text-xs text-slate-300" data-i18n="m2Row1Rev">Accounting PBT Base</td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-right font-mono font-black text-white text-[15px] whitespace-nowrap">573,295,000</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="row1Badge">Account Base</span></td>
+                    </tr>
+
+                    <!-- 2. LESS: NON-BUSINESS / NON-TAXABLE INCOME -->
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-less-nonbus w-4 h-4 accent-[#FF4D6D] cursor-pointer" data-delta="178000">
+                        </td>
+                        <td class="p-4 text-rose-200" data-i18n="m2RowDivItem"><b class="text-rose-300">Less:</b> Dividend income</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="1" data-i18n="m2RowDivRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">Note 1</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="Para 12B, Sch 6" data-i18n="m2RowDivRev" class="cursor-pointer underline decoration-dotted text-rose-300 hover:text-white font-semibold">Para 12B, Sch 6 (Exempt)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-rose-300 whitespace-nowrap">- 178,000</td>
+                        <td class="p-4 text-right font-mono text-rose-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-rose-950/80 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m2RowDivBadge">Non-Business / Exempt</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-less-nonbus w-4 h-4 accent-[#FF4D6D] cursor-pointer" data-delta="80000">
+                        </td>
+                        <td class="p-4 text-rose-200" data-i18n="m2RowLandItem"><b class="text-rose-300">Less:</b> Gain from disposal of land</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="2" data-i18n="m2RowLandRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">Note 2</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="RPGT Act" data-i18n="m2RowLandRev" class="cursor-pointer underline decoration-dotted text-rose-300 hover:text-white font-semibold">RPGT Act (Capital Gain)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-rose-300 whitespace-nowrap">- 80,000</td>
+                        <td class="p-4 text-right font-mono font-black text-rose-300 text-[15px] whitespace-nowrap" id="m2TotalNonBus">- 258,000</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-rose-950/80 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m2RowLandBadge">RPGT / Non-Business</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-[#D8F3DC] uppercase text-xs tracking-wider" data-i18n="m2RowTotalNonBusItem">Total Non-Business Income</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap" data-i18n="m2RowTotalNonBusRef">Subtotal</td>
+                        <td class="p-3.5 text-xs text-slate-300" data-i18n="m2RowTotalNonBusRev">PBT Less Non-Business</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-[#D8F3DC] text-[15px] whitespace-nowrap" id="m2SubtotalAfterNonBus">573,037,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="m2RowTotalNonBusBadge">Subtotal</span></td>
+                    </tr>
+
+                    <!-- 3. ADD: DISALLOWED EXPENSES -->
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="1250000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowDepn"><b class="text-emerald-300">Add:</b> Depreciation</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="7" data-i18n="m2RefNote7" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 7</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(c)" data-i18n="m2RowDepnRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(c) (Non-deductible)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 1,250,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2BadgeDepn">Depreciation Add-back</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="1500000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="row2Item"><b class="text-emerald-300">Add:</b> Interest charges</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="1" data-i18n="m2RefNote1" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 1</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)(a)" data-i18n="m2RowIntRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1)(a), S.33(2)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 1,500,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="row2Badge">Add-back (s.33)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote3Item">Cost of sales &mdash; damaged raw materials</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="3" data-i18n="m2RowNote3Ref" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 3</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote3Rev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote3Badge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="30000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote4EngItem"><b class="text-emerald-300">Add:</b> Marketing &amp; advertisement &mdash; Fee to German chemical engineer (non-resident, no WHT)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="4" data-i18n="m2RefNote4" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 4</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.109B" data-i18n="m2RowNote4EngRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.109B, S.39(1)(j), PR 10/2019</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 30,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote4EngBadge">s.109B / s.39(1)(j)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote4CompItem">Marketing &amp; advertisement &mdash; Compensation to trader (defective goods)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="4" data-i18n="m2RefNote4" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 4</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote4CompRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote4CompBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="35000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote4CondItem"><b class="text-emerald-300">Add:</b> Marketing &amp; advertisement &mdash; Condolence message in newspaper</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="4" data-i18n="m2RefNote4" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 4</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(b)" data-i18n="m2RowNote4CondRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), S.39(1)(b)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 35,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote4CondBadge">Add-back (s.39(1)(b))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote4StaffItem">Marketing &amp; advertisement &mdash; Staff recruitment advertisement</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="4" data-i18n="m2RefNote4" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 4</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote4StaffRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote4StaffBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="815000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote5CompItem"><b class="text-emerald-300">Add:</b> Bad and doubtful debts &mdash; Bad debts taken over from acquired competitor</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="5" data-i18n="m2RefNote5" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 5</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.34(2)" data-i18n="m2RowNote5CompRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.34(2), S.34(3), PR 4/2019</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 815,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2BadgeNote5">PR 4/2019</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="4000000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote5ChinaItem"><b class="text-emerald-300">Add:</b> Bad and doubtful debts &mdash; Advance to Chinese supplier written off (capital)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="5" data-i18n="m2RefNote5" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 5</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(c)" data-i18n="m2RowNote5ChinaRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.34(3), S.39(1)(c), PR 4/2019</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 4,000,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote5ChinaBadge">s.39(1)(c) Capital</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote5SpecItem">Bad and doubtful debts &mdash; Increase in specific doubtful debt provision</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="5" data-i18n="m2RefNote5" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 5</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.34(2)" data-i18n="m2RowNote5SpecRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.34(2), PR 4/2019 - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote5SpecBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="300000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote6IndiaItem"><b class="text-emerald-300">Add:</b> Commission &mdash; Software design fee to Indian IT company (royalty, no WHT)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="6" data-i18n="m2RefNote6" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 6</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.109" data-i18n="m2RowNote6IndiaRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.4(d), S.109, S.39(1)(f)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 300,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2BadgeNote6">Add-back (s.109)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote6MerchItem">Commission &mdash; Commission paid to local merchants</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="6" data-i18n="m2RefNote6" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 6</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote6MerchRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote6MerchBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote8VietItem">Entertainment &mdash; Cost of maintaining sales supervisory team in Vietnam</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="8" data-i18n="m2RefNote8" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 8</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote8VietRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote8VietBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote8CustItem">Entertainment &mdash; Customer entertainment wholly related to sales</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="8" data-i18n="m2RefNote8" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 8</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(l)" data-i18n="m2RowNote8CustRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.39(1)(l) Prov.(vii), PR 4/2015</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote8CustBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote8DinItem">Entertainment &mdash; Staff annual dinner</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="8" data-i18n="m2RefNote8" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 8</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(l)" data-i18n="m2RowNote8DinRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.39(1)(l) Prov.(i), PR 4/2015</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote8DinBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="140000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote8SalesItem"><b class="text-emerald-300">Add:</b> Entertainment &mdash; Disbursement of sales team entertainment (50% restricted)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="8" data-i18n="m2RefNote8" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 8</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(l)" data-i18n="m2RowNote8SalesRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(l), PR 4/2015</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 140,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="row5Badge">PR 4/2015 Restriction</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote8FamItem">Entertainment &mdash; Family day expenses for employees</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="8" data-i18n="m2RefNote8" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 8</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(l)" data-i18n="m2RowNote8FamRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.39(1)(l) Prov.(i), PR 4/2015</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote8FamBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="13000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote9Item"><b class="text-emerald-300">Add:</b> Net foreign exchange adjustment</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="9" data-i18n="m2RefNote9" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 9</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="PR 12/2019" data-i18n="m2RowNote9Rev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(c), PR 12/2019</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 13,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2BadgeNote9">PR 12/2019</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote10ExpItem">Freight and insurance &mdash; Export cargo insurance with Malaysian insurer</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="10" data-i18n="m2RowNote10ExpRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 10</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote10ExpRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Single Ded.</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote10ExpBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote10ForItem">Freight and insurance &mdash; Freight &amp; insurance paid to foreign carriers</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="10" data-i18n="m2RowNote10ForRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 10</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote10ForRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote10ForBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote11LorItem">Lease charges &mdash; Commercial lorry</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="11" data-i18n="m2RefNote11_12" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 11</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(k)" data-i18n="m2RowNote11LorRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.39(1)(k) Prov. - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote11LorBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="30000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote11Car1Item"><b class="text-emerald-300">Add:</b> Lease charges &mdash; Motor car 1 (Cost &gt; RM150k; RM50k limit reached)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="11" data-i18n="m2RefNote11_12" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 11</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(k)" data-i18n="m2RowNote11Car1Rev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(k) (RM50k cap)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 30,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote11Car1Badge">Add-back (s.39(1)(k))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="20000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote11Car2Item"><b class="text-emerald-300">Add:</b> Lease charges &mdash; Motor car 2 (New, cost &le; RM150k; RM100k limit: 40k+80k-100k)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="11" data-i18n="m2RefNote11_12" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 11</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(k)" data-i18n="m2RowNote11Car2Rev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(k) Prov. (RM100k cap)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 20,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote11Car2Badge">Proviso s.39(1)(k)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="30000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote12FineItem"><b class="text-emerald-300">Add:</b> Motor vehicle expenses &mdash; Traffic fines and compounds</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="12" data-i18n="m2RefNote11_12" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 12</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(b)" data-i18n="m2RowNote12FineRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), S.39(1)(b)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 30,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote12FineBadge">Add-back (s.39(1)(b))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote12RepItem">Motor vehicle expenses &mdash; Repairs, road tax and insurance</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="12" data-i18n="m2RefNote11_12" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 12</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote12RepRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote12RepBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="230000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote13EmbzItem"><b class="text-emerald-300">Add:</b> Remuneration &mdash; Embezzlement by former director</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="13" data-i18n="m2RefNote13" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 13</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="PR 4/2012" data-i18n="m2RowNote13EmbzRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), PR 4/2012</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 230,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2BadgeNote13">PR 4/2012</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="85000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote14AdvItem"><b class="text-emerald-300">Add:</b> Repair and maintenance &mdash; Advance payment for storehouse repair (work commenced 6 Jan 2026)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="14" data-i18n="m2RefNote14" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 14</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote14AdvRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1) (Post-YA25)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 85,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="row3Badge">Add-back (Advance)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote14FactItem">Repair and maintenance &mdash; Repairs &amp; maintenance of factory plant and machinery</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="14" data-i18n="m2RefNote14" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 14</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote14FactRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote14FactBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="228000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote15TechItem"><b class="text-emerald-300">Add:</b> Technical assistance fees &mdash; Swedish technical fee (RM219k) + travelling/airfare (RM9k) (no WHT)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="15" data-i18n="m2RefNote15" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 15</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.109B" data-i18n="m2RowNote15TechRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.109B, S.39(1)(j), PR 10/2019</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 228,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote15TechBadge">s.109B / s.39(1)(j)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote15HotItem">Technical assistance fees &mdash; Hotel accommodation reimbursement</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="15" data-i18n="m2RefNote15" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 15</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="PR 10/2019" data-i18n="m2RowNote15HotRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1), PR 10/2019 Para 9.3</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote15HotBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote15TrvItem">Technical assistance fees &mdash; Traveling/airfare expenses of Swedish engineers</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="15" data-i18n="m2RefNote15" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 15</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="Para 32, Sch 6" data-i18n="m2RowNote15TrvRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1), Para 32, Sch 6</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote15TrvBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="24000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote16TmItem"><b class="text-emerald-300">Add:</b> Professional fees &mdash; Registration of trademark (capital)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(c)" data-i18n="m2RowNote16TmRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.39(1)(c) (Capital)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 24,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote16TmBadge">Add-back (s.39(1)(c))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote16RecItem">Professional fees &mdash; Staff recruitment fees</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote16RecRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote16RecBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote16RenItem">Professional fees &mdash; Renewal of trademark</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote16RenRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote16RenBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowNote16DebItem">Professional fees &mdash; Legal fees for collecting trade debts</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.33(1)" data-i18n="m2RowNote16DebRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">S.33(1) - Allowable</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowNote16DebBadge">NIL (Allowable)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="4000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote16DirItem"><b class="text-emerald-300">Add:</b> Professional fees &mdash; Legal fees for removing a director</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(b)" data-i18n="m2RowNote16DirRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), S.39(1)(b)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 4,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote16DirBadge">Add-back (s.39(1)(b))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="12000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote16ShrItem"><b class="text-emerald-300">Add:</b> Professional fees &mdash; Advice on company's shareholding structure</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="16" data-i18n="m2RefNote16" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 16</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(c)" data-i18n="m2RowNote16ShrRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), S.39(1)(c)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 12,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote16ShrBadge">Add-back (s.39(1)(c))</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-addback w-4 h-4 accent-emerald-400 cursor-pointer" data-delta="10000">
+                        </td>
+                        <td class="p-4 text-emerald-200" data-i18n="m2RowNote17DonItem"><b class="text-emerald-300">Add:</b> Donations (cash RM9k + books RM1k)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="17" data-i18n="m2RefNote17" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 transition">Note 17</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.39(1)(b)" data-i18n="m2RowNote17DonRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.33(1), S.39(1)(b)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-emerald-300 whitespace-nowrap">+ 10,000</td>
+                        <td class="p-4 text-right font-mono text-emerald-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowNote17DonAddBadge">Add-back (s.39(1)(b))</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-emerald-300 uppercase text-xs tracking-wider" data-i18n="m2RowTotalNonAllowItem">Total Non-Allowable Expenses</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-emerald-300 whitespace-nowrap" data-i18n="m2RowTotalNonAllowRef">Total Add</td>
+                        <td class="p-3.5 text-xs text-emerald-200/80" data-i18n="m2RowTotalNonAllowRev">Sum of Disallowed Expenses</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-emerald-300 text-[15px] whitespace-nowrap" id="m2TotalAddBackCol">+ 8,756,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-950/80 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg border border-emerald-500/30" data-i18n="m2RowTotalNonAllowBadge">Total Non-Allowable</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-[#D8F3DC] uppercase text-xs tracking-wider" data-i18n="m2RowSubAfterAddItem">Subtotal After Disallowed Expenses</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap" data-i18n="m2RowSubAfterAddRef">Subtotal</td>
+                        <td class="p-3.5 text-xs text-slate-300" data-i18n="m2RowSubAfterAddRev">Non-Business Subtotal + Add-backs</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-[#D8F3DC] text-[15px] whitespace-nowrap" id="m2SubtotalAfterAdd">581,793,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="m2RowSubAfterAddBadge">Subtotal</span></td>
+                    </tr>
+
+                    <!-- 4. LESS: SPECIAL / DOUBLE DEDUCTIONS -->
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-less-special w-4 h-4 accent-[#FF4D6D] cursor-pointer" data-delta="128000">
+                        </td>
+                        <td class="p-4 text-rose-200" data-i18n="m2RowOkuItem"><b class="text-rose-300">Less:</b> Remuneration &mdash; Salary paid to physically disabled employees</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="13" data-i18n="m2RefNote13" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">Note 13</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.34" data-i18n="m2RowOkuRev" class="cursor-pointer underline decoration-dotted text-rose-300 hover:text-white font-semibold">Double Deduction S.34</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-rose-300 whitespace-nowrap">- 128,000</td>
+                        <td class="p-4 text-right font-mono text-rose-400/70 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-rose-950/80 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m2RowOkuBadge">Double Ded. (s.34)</span></td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-less-special w-4 h-4 accent-[#FF4D6D] cursor-pointer" data-delta="8000">
+                        </td>
+                        <td class="p-4 text-rose-200" data-i18n="m2RowProjItem"><b class="text-rose-300">Less:</b> Approved community/education project (cash RM7k + books RM1k)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="17" data-i18n="m2RefNote17" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">Note 17</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.34(6)(h)" data-i18n="m2RowProjRev" class="cursor-pointer underline decoration-dotted text-rose-300 hover:text-white font-semibold">S.34(6)(h) (Approved Project)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-rose-300 whitespace-nowrap">- 8,000</td>
+                        <td class="p-4 text-right font-mono font-black text-rose-300 text-[15px] whitespace-nowrap" id="m2TotalSpecial">- 136,000</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-rose-950/80 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m2RowProjBadge">s.34(6)(h) Deduction</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-[#D8F3DC] uppercase text-xs tracking-wider" data-i18n="m2RowAdjIncItem">Adjusted Income for Business</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap" data-i18n="m2RowAdjIncRef">Adjusted</td>
+                        <td class="p-3.5 text-xs text-slate-300" data-i18n="m2RowAdjIncRev">After Special / Double Deductions</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-[#D8F3DC] text-[15px] whitespace-nowrap" id="m2AdjustedIncome">581,657,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="m2RowAdjIncBadge">Adjusted</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-[#D8F3DC] uppercase text-xs tracking-wider" data-i18n="m2RowStatIncItem">Statutory Income for Business</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap" data-i18n="m2RowStatIncRef">Statutory</td>
+                        <td class="p-3.5 text-xs text-slate-300" data-i18n="m2RowStatIncRev">No Capital Allowance Claimed</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-[#D8F3DC] text-[15px] whitespace-nowrap" id="m2StatutoryIncome">581,657,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="m2RowStatIncBadge">Statutory</span></td>
+                    </tr>
+
+                    <!-- 5. OTHER STATUTORY INCOME -->
+                    <tr class="hover:bg-white/5 transition opacity-85">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" class="m2-chk m2-addback w-4 h-4 accent-slate-400 cursor-pointer" data-delta="0">
+                        </td>
+                        <td class="p-4 text-slate-300" data-i18n="m2RowOthStatItem">Other statutory income &mdash; Dividend income (Exempt)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="1" data-i18n="m2RowOthStatRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-600/40 transition">Note 1</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="Para 12B, Sch 6" data-i18n="m2RowOthStatRev" class="cursor-pointer underline decoration-dotted text-slate-200 hover:text-white font-semibold">Para 12B, Sch 6 - Exempt</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">NIL</td>
+                        <td class="p-4 text-right font-mono text-slate-500 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-slate-900/80 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg border border-slate-600/40" data-i18n="m2RowOthStatBadge">NIL (Exempt)</span></td>
+                    </tr>
+                    <tr class="bg-white/[0.03]">
+                        <td class="p-3.5 text-center text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 font-extrabold text-[#D8F3DC] uppercase text-xs tracking-wider" data-i18n="m2RowAggIncItem">Aggregate Income</td>
+                        <td class="p-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap" data-i18n="m2RowAggIncRef">Aggregate</td>
+                        <td class="p-3.5 text-xs text-slate-300" data-i18n="m2RowAggIncRev">Total Statutory Income</td>
+                        <td class="p-3.5 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-3.5 text-right font-mono font-black text-[#D8F3DC] text-[15px] whitespace-nowrap" id="m2AggregateIncome">581,657,000</td>
+                        <td class="p-3.5 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-[#081C15] text-[#D8F3DC] text-xs font-bold px-3 py-1 rounded-lg border border-[#D8F3DC]/20" data-i18n="m2RowAggIncBadge">Aggregate</span></td>
+                    </tr>
+
+                    <!-- 6. LESS: APPROVED DONATION s.44(6) -->
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 text-center">
+                            <input type="checkbox" checked class="m2-chk m2-less-donation w-4 h-4 accent-[#FF4D6D] cursor-pointer" data-delta="2000">
+                        </td>
+                        <td class="p-4 text-rose-200" data-i18n="m2RowDonLessItem"><b class="text-rose-300">Less:</b> Approved donation (Restricted to 10% of Aggregate Income = RM58,165,700)</td>
+                        <td class="p-4 text-center whitespace-nowrap">
+                            <button type="button" data-m2-note="17" data-i18n="m2RowDonLessRef" class="cursor-pointer inline-block whitespace-nowrap font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">Note 17</button>
+                        </td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.44(6)" data-i18n="m2RowDonLessRev" class="cursor-pointer underline decoration-dotted text-rose-300 hover:text-white font-semibold">S.44(6) (10% Cap)</button></td>
+                        <td class="p-4 text-right font-mono font-bold text-rose-300 whitespace-nowrap">- 2,000</td>
+                        <td class="p-4 text-right font-mono font-black text-rose-300 text-[15px] whitespace-nowrap" id="m2TotalDonation">- 2,000</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-rose-950/80 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-rose-500/30" data-i18n="m2BadgeNote17Don">s.44(6) Relief</span></td>
+                    </tr>
+
+                    <!-- 7. CHARGEABLE INCOME FINAL ROW -->
+                    <tr class="bg-emerald-950/50 border-t-2 border-emerald-400/40">
+                        <td class="p-4 text-center text-emerald-300 font-black whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 font-black text-emerald-200 uppercase tracking-wider" data-i18n="m2RowChargeItem">Chargeable Income</td>
+                        <td class="p-4 text-center font-mono text-xs text-emerald-300 whitespace-nowrap" data-i18n="m2RowChargeRef">s.5</td>
+                        <td class="p-4 text-xs"><button type="button" data-m2-law="S.5" data-i18n="m2RowChargeRev" class="cursor-pointer underline decoration-dotted text-emerald-300 hover:text-white font-semibold">S.5 ITA 1967 (Taxable Base)</button></td>
+                        <td class="p-4 text-right font-mono text-slate-400 whitespace-nowrap">&mdash;</td>
+                        <td class="p-4 text-right font-mono font-black text-emerald-300 text-base whitespace-nowrap" id="m2TableChargeable">581,655,000</td>
+                        <td class="p-4 text-center whitespace-nowrap"><span class="inline-block whitespace-nowrap bg-emerald-500/20 text-emerald-200 text-xs font-black px-3 py-1 rounded-lg border border-emerald-400/40" data-i18n="m2RowChargeBadge">Final Chargeable</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="relative z-10 mt-6 bg-[#081C15]/70 backdrop-blur-md text-white p-5 rounded-2xl flex flex-wrap justify-between items-center gap-4 border border-[#D8F3DC]/20 shadow-md">
+            <div>
+                <span class="text-xs text-[#D8F3DC] uppercase font-bold block mb-0.5" data-i18n="m2EngineStatusLabel">Computation Engine Status</span>
+                <p class="text-sm font-black text-white" data-i18n="m2EngineStatusText">Synced with Rite Sdn. Bhd. Working Paper (YA 2025)</p>
+            </div>
+            <div class="text-right">
+                <span class="text-xs text-[#D8F3DC] block font-semibold mb-0.5" data-i18n="m2YearLabel">ASSESSMENT YEAR</span>
+                <span class="text-base font-black text-[#D8F3DC]" data-i18n="m2YearValue">Year of Assessment 2025</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTE & STATUTORY POPUP MODAL -->
+    <div id="m2DetailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-[#1B4332] via-[#081C15] to-[#1B4332] border border-[#D8F3DC]/35 text-white w-full max-w-2xl rounded-[28px] p-6 sm:p-7 shadow-2xl relative space-y-4 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-[#D8F3DC]/20 pb-3.5">
+                <div>
+                    <span id="m2ModalBadge" class="inline-block bg-[#FF4D6D] text-white text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">Tax Reference</span>
+                    <h4 id="m2ModalTitle" class="text-xl font-black text-white mt-2">Reference Detail</h4>
+                </div>
+                <button type="button" id="m2CloseModalBtn" class="cursor-pointer bg-[#081C15]/90 hover:bg-[#FF4D6D] text-[#D8F3DC] hover:text-white text-xs font-black px-3.5 py-2 rounded-xl border border-[#D8F3DC]/25 transition">
+                    Close &times;
+                </button>
+            </div>
+
+            <div id="m2ModalBody" class="space-y-3 text-sm text-slate-100 leading-relaxed"></div>
+
+            <div id="m2ModalFooter" class="pt-3 border-t border-[#D8F3DC]/20 flex flex-wrap justify-between items-center gap-3">
+                <a id="m2ModalExtLink" href="https://www.hasil.gov.my/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-black px-4 py-2 rounded-xl border border-emerald-400/35 transition">
+                    Open HASiL / Statutory Search &rarr;
+                </a>
+                <button type="button" id="m2ModalDoneBtn" class="cursor-pointer bg-white hover:bg-[#FFE5EC] text-[#081C15] text-xs font-black px-4 py-2 rounded-xl transition">
+                    Done
+                </button>
+            </div>
+        </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var M2_BASE_PBT = 573295000;
+        var M2_TAX_RATE = 0.24;
+        var lastAddBack = null;
+        var lastChargeable = null;
+        var lastTax = null;
+        var rafScheduled = false;
+
+        function getM2Dict() {
+            var isMs = (window.currentLang === "ms");
+            return isMs ? (window.dictMs || dictMs || {}) : (window.dictEn || dictEn || {});
+        }
+
+        function applyM2Translations() {
+            var dict = getM2Dict();
+            var root = document.getElementById("m2TableCard") ? document.getElementById("m2TableCard").parentElement : document;
+            if (!root || !dict) return;
+
+            root.querySelectorAll("[data-i18n]").forEach(function (el) {
+                var key = el.getAttribute("data-i18n");
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    el.innerHTML = dict[key];
+                }
+            });
+        }
+
+        var M2_NOTES = {
+            "1": {
+                title: "Note 1 — Dividend Income & Share Loan Interest",
+                items: [
+                    {
+                        item: "Dividend income (from Malaysian resident company)",
+                        adj: "Deduct RM 178,000",
+                        basis: "Single-tier dividend declared on 30 Nov 2023 and posted on 15 Dec 2025 is tax-exempt under Para 12B, Schedule 6. Deducted from PBT as non-business/exempt income."
+                    },
+                    {
+                        item: "Interest charges (bank loan for share investment)",
+                        adj: "Add back RM 1,500,000",
+                        basis: "Incurred to acquire share investments rather than to produce gross business income (S.33(1)(a)). Expenses attributable to exempt single-tier dividends are also non-deductible under S.33(2)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "2": {
+                title: "Note 2 — Gain from Disposal of Land",
+                items: [
+                    {
+                        item: "Gain from disposal of land (Capital gain)",
+                        adj: "Deduct RM 80,000",
+                        basis: "Capital gain from disposal of land is non-business income for corporate income tax purposes and governed under the Real Property Gains Tax (RPGT) Act."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "3": {
+                title: "Note 3 — Cost of Sales (Damaged Raw Materials)",
+                items: [
+                    {
+                        item: "Cost of sales — damaged raw materials",
+                        adj: "NIL (Allowable)",
+                        basis: "Damaged raw materials arising in the ordinary course of business operations remain allowable under S.33(1) ITA 1967."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "4": {
+                title: "Note 4 — Marketing & Advertisement",
+                items: [
+                    {
+                        item: "Fee to German chemical engineer (non-resident, no WHT)",
+                        adj: "Add back RM 30,000",
+                        basis: "Technical/advisory service fee paid to non-resident without withholding tax (WHT) under S.4A(ii), S.15A, S.109B and PR No. 10/2019; disallowed under S.39(1)(j)."
+                    },
+                    {
+                        item: "Compensation to trader (defective goods) & Staff recruitment advertisement",
+                        adj: "NIL (Allowable)",
+                        basis: "Incurred wholly and exclusively in producing business income under S.33(1) ITA 1967."
+                    },
+                    {
+                        item: "Condolence message in newspaper",
+                        adj: "Add back RM 35,000",
+                        basis: "Disallowed under S.33(1) and S.39(1)(b) ITA 1967."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "5": {
+                title: "Note 5 — Bad and Doubtful Debts",
+                items: [
+                    {
+                        item: "Bad debts written off (taken over from acquired competitor)",
+                        adj: "Add back RM 815,000",
+                        basis: "Under S.34(2), S.34(3) and PR No. 4/2019, bad debts are deductible only if previously included as the taxpayer's own trading receipts. Debts inherited from an acquired business are capital losses and disallowed."
+                    },
+                    {
+                        item: "Advance written off (to Chinese supplier)",
+                        adj: "Add back RM 4,000,000",
+                        basis: "Paid under the Feb 2022 10-year supply agreement as a capital advance to secure raw material supply, not a trade debt. Upon liquidation in Feb 2025, the write-off is a capital loss disallowed under S.34(3) and S.39(1)(c)."
+                    },
+                    {
+                        item: "Specific doubtful debt provision (increase)",
+                        adj: "NIL (Allowable)",
+                        basis: "Specific provisions made against identifiable trade debts estimated to be irrecoverable are deductible under S.34(2) and PR No. 4/2019."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "6": {
+                title: "Note 6 — Commission & Software Royalty",
+                items: [
+                    {
+                        item: "Software design fee (to Indian IT company)",
+                        adj: "Add back RM 300,000",
+                        basis: "Fee paid to a non-resident for customized audit software constitutes a royalty under S.2, deemed derived from Malaysia under S.15 (S.4(d)). As no 10% withholding tax (WHT) was deducted upon remittance in Nov 2025 under S.109, it is disallowed under S.39(1)(f)."
+                    },
+                    {
+                        item: "Commission paid (to local merchants)",
+                        adj: "NIL (Allowable)",
+                        basis: "Incurred wholly and exclusively in generating business sales, hence deductible under S.33(1)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "7": {
+                title: "Note 7 — Depreciation",
+                items: [
+                    {
+                        item: "Accounting Depreciation",
+                        adj: "Add back RM 1,250,000",
+                        basis: "Accounting depreciation is a non-deductible capital/accounting charge under S.39(1)(c) ITA 1967 and is replaced by capital allowances (where applicable)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "8": {
+                title: "Note 8 — Entertainment Expenses",
+                items: [
+                    {
+                        item: "Disbursement of sales team entertainment (50% restricted)",
+                        adj: "Add back RM 140,000",
+                        basis: "Subject to the 50% restriction on entertainment expenses under S.18, S.39(1)(l) and Public Ruling No. 4/2015."
+                    },
+                    {
+                        item: "Vietnam supervisory team, sales-related customer entertainment, staff annual dinner & family day",
+                        adj: "NIL (Allowable)",
+                        basis: "Allowable under S.33(1) or Provisos (i)/(vii) to S.39(1)(l) and PR No. 4/2015."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "9": {
+                title: "Note 9 — Net Foreign Exchange Adjustment",
+                items: [
+                    {
+                        item: "Net foreign exchange adjustment",
+                        adj: "Add back RM 13,000",
+                        basis: "Reviewed under S.4(a), S.33(1), S.39(1)(c) and Public Ruling No. 12/2019 (foreign exchange gains and losses)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "10": {
+                title: "Note 10 — Freight and Insurance",
+                items: [
+                    {
+                        item: "Export cargo insurance (with Malaysian insurer)",
+                        adj: "NIL (Allowable)",
+                        basis: "Double deduction rules (Exporters Insurance Premiums Rules 1995) were revoked effective YA 2016. It qualifies for a single deduction as an ordinary business expense under S.33(1)."
+                    },
+                    {
+                        item: "Freight & insurance (paid to foreign carriers)",
+                        adj: "NIL (Allowable)",
+                        basis: "Incurred wholly and exclusively in exporting goods to overseas customers, hence deductible under S.33(1)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "11": {
+                title: "Note 11 — Lease Charges (Vehicles)",
+                items: [
+                    {
+                        item: "Lease charges — Motor car 1 (Cost > RM150k; RM50k limit reached)",
+                        adj: "Add back RM 30,000",
+                        basis: "Disallowed under S.39(1)(k) as the cumulative RM50,000 lease deduction limit for non-new/higher-cost passenger cars has been reached."
+                    },
+                    {
+                        item: "Lease charges — Motor car 2 (New, cost <= RM150k; RM100k limit: 40k+80k-100k)",
+                        adj: "Add back RM 20,000",
+                        basis: "Under the Proviso to S.39(1)(k), cumulative lease deduction for a qualifying new vehicle costing <= RM150,000 is capped at RM100,000 (RM40k + RM80k = RM120k cumulative vs RM100k limit -> RM20k excess disallowed)."
+                    },
+                    {
+                        item: "Commercial lorry",
+                        adj: "NIL (Allowable)",
+                        basis: "Licensed commercial vehicle excluded from S.39(1)(k) restriction under the Proviso."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "12": {
+                title: "Note 12 — Motor Vehicle Expenses",
+                items: [
+                    {
+                        item: "Traffic fines and compounds",
+                        adj: "Add back RM 30,000",
+                        basis: "Fines and compounds for breach of law are not incurred wholly and exclusively in producing income and are disallowed under S.33(1) and S.39(1)(b)."
+                    },
+                    {
+                        item: "Repairs, road tax and insurance",
+                        adj: "NIL (Allowable)",
+                        basis: "Ordinary running expenses allowable under S.33(1) ITA 1967."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "13": {
+                title: "Note 13 — Remuneration & Embezzlement",
+                items: [
+                    {
+                        item: "Embezzlement by former director",
+                        adj: "Add back RM 230,000",
+                        basis: "Embezzlement/defalcation by a director/person with controlling power is disallowed under S.33(1) and Public Ruling No. 4/2012."
+                    },
+                    {
+                        item: "Salary paid to physically disabled employees",
+                        adj: "Deduct RM 128,000 (Double Deduction)",
+                        basis: "Qualifies for further/double deduction under S.34 ITA 1967 (in addition to single deduction already claimed)."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "14": {
+                title: "Note 14 — Repair and Maintenance",
+                items: [
+                    {
+                        item: "Advance payment for storehouse repair (work commenced 6 Jan 2026)",
+                        adj: "Add back RM 85,000",
+                        basis: "Prepayment/advance for repair work commencing in Jan 2026 (subsequent assessment year) is not incurred in YA 2025 under S.33(1)."
+                    },
+                    {
+                        item: "Repairs & maintenance of factory plant and machinery",
+                        adj: "NIL (Allowable)",
+                        basis: "Allowable repair and maintenance expense under S.33(1) ITA 1967."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "15": {
+                title: "Note 15 — Technical Assistance Fees",
+                items: [
+                    {
+                        item: "Technical assistance fee (219k) & airfare/travelling (9k) (to Swedish company)",
+                        adj: "Add back RM 228,000",
+                        basis: "Technical services performed in Malaysia fall under S.4A(ii) and S.15A. Under PR No. 10/2019 (Para 9.2), airfare/travelling reimbursements form part of gross income subject to 10% WHT under S.109B. Since full payment was remitted on 30 Dec 2025 without WHT, RM228k is disallowed under S.39(1)(j)."
+                    },
+                    {
+                        item: "Hotel accommodation reimbursement (in Malaysia)",
+                        adj: "NIL (Allowable)",
+                        basis: "Pursuant to the concession in PR No. 10/2019 (Para 9.3), reimbursement of hotel accommodation in Malaysia is excluded from gross income for WHT purposes, hence deductible under S.33(1)."
+                    },
+                    {
+                        item: "Traveling/airfare expenses of Swedish engineers",
+                        adj: "NIL (Allowable)",
+                        basis: "Allowable under S.33(1) / Para 32, Schedule 6 as applicable."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "16": {
+                title: "Note 16 — Professional Fees",
+                items: [
+                    {
+                        item: "Registration of trademark (capital) & Advice on shareholding structure",
+                        adj: "Add back RM 24,000 & RM 12,000",
+                        basis: "Capital/corporate structure expenses disallowed under S.39(1)(c) ITA 1967."
+                    },
+                    {
+                        item: "Legal fees for removing a director",
+                        adj: "Add back RM 4,000",
+                        basis: "Disallowed under S.33(1) and S.39(1)(b) ITA 1967."
+                    },
+                    {
+                        item: "Staff recruitment fees, renewal of trademark & legal fees for collecting trade debts",
+                        adj: "NIL (Allowable)",
+                        basis: "Allowable under S.33(1) ITA 1967."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            },
+            "17": {
+                title: "Note 17 — Donations & Approved Projects",
+                items: [
+                    {
+                        item: "Total donations (initial add-back: cash RM9k + books RM1k)",
+                        adj: "Add back RM 10,000",
+                        basis: "Voluntary appropriations of profit, not incurred in producing business income; initially disallowed under S.33(1) and S.39(1)(b)."
+                    },
+                    {
+                        item: "Approved community / education project (cash RM7k + books RM1k)",
+                        adj: "Deduct RM 8,000",
+                        basis: "Contributions in cash and in kind (books) to a community/education project approved by the Minister of Finance are specifically deductible in arriving at Adjusted Income under S.34(6)(h) (not subject to the 10% cap)."
+                    },
+                    {
+                        item: "Cash donation (to approved institution)",
+                        adj: "Deduct RM 2,000",
+                        basis: "Deductible from Aggregate Income under S.44(6), restricted to 10% of Aggregate Income (10% x RM581,657,000 = RM58,165,700). Fully allowed as RM2,000 is within the limit."
+                    }
+                ],
+                link: "https://www.hasil.gov.my/"
+            }
+        };
+
+        var M2_LAWS = {
+            "Para 12B, Sch 6": {
+                heading: "Paragraph 12B, Schedule 6 — Income Tax Act 1967 (Exempt Dividend)",
+                summary: "Single-tier dividends paid, credited, or distributed by a company are exempt from tax in the hands of the recipient under Schedule 6.",
+                query: "Paragraph 12B Schedule 6 Income Tax Act 1967 Malaysia dividend exempt"
+            },
+            "RPGT Act": {
+                heading: "Real Property Gains Tax (RPGT) Act 1976",
+                summary: "Gains arising from disposal of chargeable assets (such as land/real property) are dealt with under the RPGT framework rather than business income under S.4(a) ITA 1967.",
+                query: "Real Property Gains Tax Act 1976 Malaysia disposal of land"
+            },
+            "S.33(1)": {
+                heading: "Section 33(1), ITA 1967 — Adjusted Income (Wholly & Exclusively)",
+                summary: "Allows outgoings and expenses wholly and exclusively incurred during the basis period for a year of assessment in the production of gross income from that source.",
+                query: "Section 33(1) Income Tax Act 1967 wholly and exclusively incurred"
+            },
+            "S.33(1)(a)": {
+                heading: "Section 33(1)(a), ITA 1967 — Interest Expense",
+                summary: "Interest payable upon money borrowed and employed in the production of gross income from a source, or laid out on assets used or held for the production of gross income.",
+                query: "Section 33(1)(a) Income Tax Act 1967 interest borrowed"
+            },
+            "S.33(2)": {
+                heading: "Section 33(2), ITA 1967 — Disregard of Expenses on Exempt Income",
+                summary: "Expenses attributable to gross income that is exempt/disregarded are not deductible against taxable business income.",
+                query: "Section 33(2) Income Tax Act 1967 exempt income expenses"
+            },
+            "S.34": {
+                heading: "Section 34, ITA 1967 — Special / Further Deductions",
+                summary: "Provides specific deductions and double/further deductions (such as remuneration paid to disabled employees) subject to statutory conditions and rules.",
+                query: "Section 34 Income Tax Act 1967 disabled employee deduction"
+            },
+            "S.34(2)": {
+                heading: "Section 34(2), ITA 1967 — Specific Doubtful & Bad Debts",
+                summary: "Allows specific provisions for doubtful trade debts estimated to have become irrecoverable and bad debts proven to have become bad during the basis period.",
+                query: "Section 34(2) Income Tax Act 1967 doubtful debts"
+            },
+            "S.34(3)": {
+                heading: "Section 34(3), ITA 1967 — Recovery & Non-Trading Debts",
+                summary: "Governs deductibility of bad debts (must relate to trading income previously included) and tax treatment upon subsequent recovery.",
+                query: "Section 34(3) Income Tax Act 1967 bad debts"
+            },
+            "S.34(6)(h)": {
+                heading: "Section 34(6)(h), ITA 1967 — Approved Community / Education Projects",
+                summary: "Deduction in arriving at adjusted business income for approved contributions/projects in cash or kind approved by the Minister of Finance.",
+                query: "Section 34(6)(h) Income Tax Act 1967 approved project"
+            },
+            "S.39(1)(b)": {
+                heading: "Section 39(1)(b), ITA 1967 — Non-Business / Non-Allowable Disbursements",
+                summary: "Disallows disbursements or expenses not wholly and exclusively laid out or expended for the purpose of producing gross income.",
+                query: "Section 39(1)(b) Income Tax Act 1967 expenses not wholly and exclusively"
+            },
+            "S.39(1)(c)": {
+                heading: "Section 39(1)(c), ITA 1967 — Capital Expenditure",
+                summary: "Disallows any capital withdrawn or any sum employed or intended to be employed as capital, including capital improvements and depreciation.",
+                query: "Section 39(1)(c) Income Tax Act 1967 capital expenditure"
+            },
+            "S.39(1)(f)": {
+                heading: "Section 39(1)(f), ITA 1967 — Non-Compliance with S.109 (Royalty WHT)",
+                summary: "Disallows payments (such as royalties under S.4(d) / S.15) where withholding tax under S.109 has not been accounted for/paid to DGIR.",
+                query: "Section 39(1)(f) Section 109 Income Tax Act 1967 royalty withholding tax"
+            },
+            "S.39(1)(j)": {
+                heading: "Section 39(1)(j), ITA 1967 — Non-Compliance with S.109B (Special Classes WHT)",
+                summary: "Disallows payments falling under S.4A (technical advice, services, etc.) where withholding tax under S.109B has not been deducted and remitted.",
+                query: "Section 39(1)(j) Section 109B Income Tax Act 1967 withholding tax"
+            },
+            "S.39(1)(k)": {
+                heading: "Section 39(1)(k), ITA 1967 — Lease of Non-Commercial Motor Vehicles",
+                summary: "Restricts lease rental deductions on passenger cars (not licensed commercial vehicles) up to prescribed cumulative statutory limits.",
+                query: "Section 39(1)(k) Income Tax Act 1967 lease motor vehicle limit"
+            },
+            "S.39(1)(l)": {
+                heading: "Section 39(1)(l), ITA 1967 — Entertainment Expenses",
+                summary: "Disallows entertainment expenses except where allowed under specific provisos (e.g., staff entertainment or sales-related customer entertainment under PR 4/2015).",
+                query: "Section 39(1)(l) Income Tax Act 1967 entertainment expenses"
+            },
+            "S.4(d)": {
+                heading: "Section 4(d), ITA 1967 — Royalties",
+                summary: "Brings royalty income (including software/technical royalties deemed derived under S.15) within chargeable income scope.",
+                query: "Section 4(d) Section 15 Income Tax Act 1967 royalty"
+            },
+            "S.44(6)": {
+                heading: "Section 44(6), ITA 1967 — Approved Donations Deduction",
+                summary: "Deduction from Aggregate Income for qualifying gifts of money to approved institutions/organisations, capped at 10% of Aggregate Income.",
+                query: "Section 44(6) Income Tax Act 1967 approved donation 10 percent"
+            },
+            "S.5": {
+                heading: "Section 5, ITA 1967 — Charge of Income Tax",
+                summary: "Imposes income tax upon the chargeable income of every person accruing in or derived from Malaysia or received in Malaysia from outside Malaysia.",
+                query: "Section 5 Income Tax Act 1967 chargeable income"
+            },
+            "S.109": {
+                heading: "Section 109, ITA 1967 — Deduction of Tax from Royalty / Interest",
+                summary: "Requires payer to deduct withholding tax (typically 10% for royalties under S.4(d)) upon paying or crediting a non-resident.",
+                query: "Section 109 Income Tax Act 1967 withholding tax royalty"
+            },
+            "S.109B": {
+                heading: "Section 109B, ITA 1967 — Deduction of Tax from Special Classes of Income",
+                summary: "Requires payer to deduct withholding tax upon paying or crediting special classes of income under S.4A to a non-resident.",
+                query: "Section 109B Income Tax Act 1967 special classes of income"
+            },
+            "PR 4/2012": {
+                heading: "Public Ruling No. 4/2012 — Fraud, Embezzlement and Theft",
+                summary: "Explains tax treatment of losses arising from fraud, embezzlement, or theft by employees, directors, or third parties.",
+                query: "Public Ruling 4/2012 LHDN embezzlement theft"
+            },
+            "PR 4/2015": {
+                heading: "Public Ruling No. 4/2015 — Entertainment Expense",
+                summary: "Provides guidelines on allowable vs 50%-restricted vs non-deductible entertainment expenses under S.39(1)(l).",
+                query: "Public Ruling 4/2015 LHDN entertainment expense"
+            },
+            "PR 10/2019": {
+                heading: "Public Ruling No. 10/2019 — Withholding Tax on Special Classes of Income",
+                summary: "Explains S.4A, S.15A, and S.109B including treatment of technical fees, airfare/travelling reimbursements (Para 9.2), and hotel accommodation (Para 9.3).",
+                query: "Public Ruling 10/2019 LHDN withholding tax special classes of income"
+            },
+            "PR 12/2019": {
+                heading: "Public Ruling No. 12/2019 — Foreign Exchange Gains and Losses",
+                summary: "Explains revenue vs capital classification and timing of foreign exchange gains and losses for tax purposes.",
+                query: "Public Ruling 12/2019 LHDN foreign exchange gains and losses"
+            },
+            "Para 32, Sch 6": {
+                heading: "Paragraph 32, Schedule 6 — ITA 1967",
+                summary: "Covers specific exemption/relief provisions under Schedule 6 of the Income Tax Act 1967.",
+                query: "Paragraph 32 Schedule 6 Income Tax Act 1967"
+            }
+        };
+
+        function openDetailModal(htmlBadge, title, bodyHtml, linkUrl) {
+            var modal = document.getElementById("m2DetailModal");
+            var badgeEl = document.getElementById("m2ModalBadge");
+            var titleEl = document.getElementById("m2ModalTitle");
+            var bodyEl = document.getElementById("m2ModalBody");
+            var linkEl = document.getElementById("m2ModalExtLink");
+            if (!modal || !bodyEl) return;
+
+            if (badgeEl) badgeEl.innerText = htmlBadge;
+            if (titleEl) titleEl.innerText = title;
+            bodyEl.innerHTML = bodyHtml;
+            if (linkEl) {
+                linkEl.href = linkUrl || "https://www.hasil.gov.my/";
+            }
+            modal.classList.remove("hidden");
+        }
+
+        function closeDetailModal() {
+            var modal = document.getElementById("m2DetailModal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function showNotePopup(noteKey) {
+            var data = M2_NOTES[String(noteKey)];
+            if (!data) return;
+
+            var cardsHtml = data.items.map(function (entry) {
+                return (
+                    '<div class="bg-[#081C15]/80 border border-[#D8F3DC]/20 rounded-2xl p-4 space-y-1.5">' +
+                        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                            '<p class="font-bold text-white">' + entry.item + '</p>' +
+                            '<span class="font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">' + entry.adj + '</span>' +
+                        '</div>' +
+                        '<p class="text-xs text-slate-200 leading-relaxed">' + entry.basis + '</p>' +
+                    '</div>'
+                );
+            }).join("");
+
+            openDetailModal("Working Paper Note", data.title, cardsHtml, data.link);
+        }
+
+        function showLawPopup(lawKey) {
+            var law = M2_LAWS[lawKey];
+            var searchQuery = law ? law.query : (lawKey + " Malaysia Income Tax Act 1967");
+            var googleSearchUrl = "https://www.google.com/search?q=" + encodeURIComponent(searchQuery);
+
+            var bodyHtml =
+                '<div class="bg-[#081C15]/80 border border-[#D8F3DC]/20 rounded-2xl p-4 space-y-2">' +
+                    '<p class="text-xs uppercase tracking-wider font-black text-emerald-300">Provision / Ruling Reference</p>' +
+                    '<p class="font-bold text-white">' + (law ? law.heading : lawKey) + '</p>' +
+                    '<p class="text-xs text-slate-200 leading-relaxed">' +
+                        (law
+                            ? law.summary
+                            : "Statutory provision or LHDN Public Ruling referenced in Rite Sdn. Bhd. YA 2025 working paper.") +
+                    '</p>' +
+                '</div>' +
+                '<p class="text-xs text-slate-300">Click <b>Open HASiL / Statutory Search</b> below to view the full statutory text or Public Ruling reference.</p>';
+
+            openDetailModal("Act & Ruling Reference", lawKey, bodyHtml, googleSearchUrl);
+        }
+
+        function formatRinggit(amount) {
+            return "RM " + Math.round(amount).toLocaleString("en-US");
+        }
+
+        function formatNum(amount) {
+            return Math.round(amount).toLocaleString("en-US");
+        }
+
+        function sumCheckedValues(selector) {
+            var total = 0;
+            document.querySelectorAll(selector).forEach(function (checkbox) {
+                if (checkbox.checked) {
+                    total += Number(checkbox.getAttribute("data-delta") || 0);
+                }
+            });
+            return total;
+        }
+
+        function pulseSummaryWrap(wrapId) {
+            var wrap = document.getElementById(wrapId);
+            if (!wrap) return;
+            wrap.classList.add("ring-2", "ring-white", "scale-[1.03]");
+            setTimeout(function () {
+                wrap.classList.remove("ring-2", "ring-white", "scale-[1.03]");
+            }, 450);
+        }
+
+        function syncStickyLabels() {
+            var isMs = (window.currentLang === "ms");
+            var sLabel = document.getElementById("m2StickyLabel");
+            var sAddLabel = document.getElementById("m2StickyAddLabel");
+            var sChargeLabel = document.getElementById("m2StickyChargeLabel");
+            var sTaxLabel = document.getElementById("m2StickyTaxLabel");
+            var sResetLabel = document.getElementById("m2StickyResetLabel");
+
+            if (sLabel) sLabel.innerText = isMs ? "Ringkasan Cukai Langsung" : "Live Tax Summary";
+            if (sAddLabel) sAddLabel.innerText = isMs ? "Tambah Balik:" : "Add-backs:";
+            if (sChargeLabel) sChargeLabel.innerText = isMs ? "Pendapatan Kena Cukai:" : "Chargeable:";
+            if (sTaxLabel) sTaxLabel.innerText = isMs ? "Cukai (24%):" : "Tax (24%):";
+            if (sResetLabel) sResetLabel.innerText = isMs ? "Set Semula" : "Reset";
+        }
+
+        function isHeaderExpanded() {
+            var topHeader = document.querySelector("header");
+            if (!topHeader) return false;
+            return topHeader.getBoundingClientRect().height > 88;
+        }
+
+        function positionBarToTable() {
+            var bar = document.getElementById("m2StickySummaryBar");
+            var tableCard = document.getElementById("m2TableCard");
+            if (!bar || !tableCard) return;
+
+            var rect = tableCard.getBoundingClientRect();
+            var minLeft = 12;
+            var leftPx = Math.max(minLeft, rect.left);
+            var maxWidth = Math.max(260, window.innerWidth - leftPx - 12);
+            var widthPx = Math.min(rect.width > 0 ? rect.width : maxWidth, maxWidth);
+            var topPx = isHeaderExpanded() ? 128 : 78;
+
+            bar.style.top = topPx + "px";
+            bar.style.left = Math.round(leftPx) + "px";
+            bar.style.width = Math.round(widthPx) + "px";
+        }
+
+        function updateStickyVisibility() {
+            rafScheduled = false;
+            var bar = document.getElementById("m2StickySummaryBar");
+            var anchor = document.getElementById("m2MetricsAnchor");
+            var spacer = document.getElementById("m2StickySpacer");
+            if (!bar || !anchor) return;
+
+            var topThreshold = isHeaderExpanded() ? 128 : 78;
+            var anchorRect = anchor.getBoundingClientRect();
+            var shouldShow = anchorRect.bottom < topThreshold;
+
+            if (shouldShow) {
+                positionBarToTable();
+                bar.classList.remove("hidden");
+                if (spacer) {
+                    var barHeight = bar.offsetHeight || 48;
+                    spacer.style.height = (barHeight + 12) + "px";
+                }
+            } else {
+                bar.classList.add("hidden");
+                if (spacer) {
+                    spacer.style.height = "0px";
+                }
+            }
+        }
+
+        function scheduleStickyUpdate() {
+            if (rafScheduled) return;
+            rafScheduled = true;
+            requestAnimationFrame(updateStickyVisibility);
+        }
+
+        function attachObservers() {
+            if (typeof ResizeObserver === "undefined") return;
+            if (window.__m2ResizeObserver) {
+                window.__m2ResizeObserver.disconnect();
+            }
+            var ro = new ResizeObserver(scheduleStickyUpdate);
+            var metricsEl = document.getElementById("m2MetricsAnchor");
+            var tableCardEl = document.getElementById("m2TableCard");
+            var topHeaderEl = document.querySelector("header");
+            if (metricsEl) ro.observe(metricsEl);
+            if (tableCardEl) ro.observe(tableCardEl);
+            if (topHeaderEl) ro.observe(topHeaderEl);
+            window.__m2ResizeObserver = ro;
+        }
+
+        function recalcM2() {
+            applyM2Translations();
+
+            var lessNonBus = sumCheckedValues(".m2-less-nonbus");
+            var totalAddBack = sumCheckedValues(".m2-addback");
+            var lessSpecial = sumCheckedValues(".m2-less-special");
+            var lessDonation = sumCheckedValues(".m2-less-donation");
+
+            var subtotalAfterNonBus = M2_BASE_PBT - lessNonBus;
+            var subtotalAfterAdd = subtotalAfterNonBus + totalAddBack;
+            var adjustedIncome = subtotalAfterAdd - lessSpecial;
+            var statutoryIncome = adjustedIncome;
+            var aggregateIncome = statutoryIncome;
+            var chargeable = aggregateIncome - lessDonation;
+            var tax = chargeable * M2_TAX_RATE;
+
+            var addBackEl = document.getElementById("m2TotalAddBack");
+            var chargeableEl = document.getElementById("m2ChargeableIncome");
+            var taxEl = document.getElementById("m2EstimatedTax");
+            var formulaEl = document.getElementById("m2FormulaSummary");
+
+            var stickyAddEl = document.getElementById("m2StickyAddBack");
+            var stickyChargeEl = document.getElementById("m2StickyChargeable");
+            var stickyTaxEl = document.getElementById("m2StickyTax");
+            var isMs = (window.currentLang === "ms");
+
+            var formattedAdd = "+ " + formatRinggit(totalAddBack);
+            var formattedCharge = formatRinggit(chargeable);
+            var formattedTax = formatRinggit(tax);
+
+            if (addBackEl) addBackEl.innerText = formattedAdd;
+            if (chargeableEl) chargeableEl.innerText = formattedCharge;
+            if (taxEl) taxEl.innerText = formattedTax;
+
+            if (stickyAddEl) stickyAddEl.innerText = formattedAdd;
+            if (stickyChargeEl) stickyChargeEl.innerText = formattedCharge;
+            if (stickyTaxEl) stickyTaxEl.innerText = formattedTax;
+
+            var nonBusColEl = document.getElementById("m2TotalNonBus");
+            var subNonBusEl = document.getElementById("m2SubtotalAfterNonBus");
+            var addColEl = document.getElementById("m2TotalAddBackCol");
+            var subAddEl = document.getElementById("m2SubtotalAfterAdd");
+            var specialColEl = document.getElementById("m2TotalSpecial");
+            var adjEl = document.getElementById("m2AdjustedIncome");
+            var statEl = document.getElementById("m2StatutoryIncome");
+            var aggEl = document.getElementById("m2AggregateIncome");
+            var donColEl = document.getElementById("m2TotalDonation");
+            var tableChargeEl = document.getElementById("m2TableChargeable");
+
+            if (nonBusColEl) nonBusColEl.innerText = "- " + formatNum(lessNonBus);
+            if (subNonBusEl) subNonBusEl.innerText = formatNum(subtotalAfterNonBus);
+            if (addColEl) addColEl.innerText = "+ " + formatNum(totalAddBack);
+            if (subAddEl) subAddEl.innerText = formatNum(subtotalAfterAdd);
+            if (specialColEl) specialColEl.innerText = "- " + formatNum(lessSpecial);
+            if (adjEl) adjEl.innerText = formatNum(adjustedIncome);
+            if (statEl) statEl.innerText = formatNum(statutoryIncome);
+            if (aggEl) aggEl.innerText = formatNum(aggregateIncome);
+            if (donColEl) donColEl.innerText = "- " + formatNum(lessDonation);
+            if (tableChargeEl) tableChargeEl.innerText = formatNum(chargeable);
+
+            if (lastAddBack !== null && lastAddBack !== totalAddBack) {
+                pulseSummaryWrap("m2StickyAddWrap");
+            }
+            if (lastChargeable !== null && lastChargeable !== chargeable) {
+                pulseSummaryWrap("m2StickyChargeWrap");
+            }
+            if (lastTax !== null && lastTax !== tax) {
+                pulseSummaryWrap("m2StickyTaxWrap");
+            }
+
+            lastAddBack = totalAddBack;
+            lastChargeable = chargeable;
+            lastTax = tax;
+
+            syncStickyLabels();
+
+            if (formulaEl) {
+                formulaEl.innerText = isMs
+                    ? ("Untung Sebelum Cukai RM " + formatNum(M2_BASE_PBT) +
+                        " - Bukan Perniagaan RM " + formatNum(lessNonBus) +
+                        " + Tambah Balik RM " + formatNum(totalAddBack) +
+                        " - Potongan Khas/Berganda RM " + formatNum(lessSpecial) +
+                        " - Seksyen 44(6) RM " + formatNum(lessDonation) +
+                        " = RM " + formatNum(chargeable))
+                    : ("Profit Before Tax RM " + formatNum(M2_BASE_PBT) +
+                        " - Non-Business RM " + formatNum(lessNonBus) +
+                        " + Add-backs RM " + formatNum(totalAddBack) +
+                        " - Special/Double Deductions RM " + formatNum(lessSpecial) +
+                        " - Section 44(6) RM " + formatNum(lessDonation) +
+                        " = RM " + formatNum(chargeable));
+            }
+        }
+
+        function resetM2Simulation() {
+            document.querySelectorAll(".m2-chk").forEach(function (checkbox) {
+                var delta = Number(checkbox.getAttribute("data-delta") || 0);
+                checkbox.checked = delta > 0;
+            });
+            recalcM2();
+        }
+
+        function openMasterTaxCalc() {
+            var extraTab =
+                document.querySelector('[data-module-key="modul-extra"]') ||
+                document.querySelector('button[onclick*="modul-extra"]') ||
+                document.querySelector('a[onclick*="modul-extra"]') ||
+                document.querySelector('[data-module="modul-extra"]') ||
+                document.querySelector('[data-target="modul-extra"]');
+
+            if (!extraTab) {
+                var navItems = document.querySelectorAll("button, a, .nav-tab, .nav-item");
+                for (var i = 0; i < navItems.length; i++) {
+                    var label = (navItems[i].textContent || "").toLowerCase();
+                    if (label.indexOf("master tax") !== -1 || label.indexOf("jadual induk") !== -1) {
+                        extraTab = navItems[i];
+                        break;
+                    }
+                }
+            }
+
+            if (typeof window.loadModule === "function") {
+                try {
+                    window.loadModule("modul-extra", extraTab || document.body);
+                    return;
+                } catch (err) {
+                    console.error("Failed to load modul-extra:", err);
+                }
+            }
+
+            if (extraTab && typeof extraTab.click === "function") {
+                extraTab.click();
+            }
+        }
+
+        window.recalcM2 = recalcM2;
+        window.applyM2Translations = applyM2Translations;
+        window.resetM2Simulation = resetM2Simulation;
+        window.openMasterTaxCalc = openMasterTaxCalc;
+
+        if (!window.__m2ModuleBound) {
+            window.__m2ModuleBound = true;
+
+            window.addEventListener("scroll", scheduleStickyUpdate, { passive: true });
+            document.addEventListener("scroll", scheduleStickyUpdate, { passive: true, capture: true });
+            window.addEventListener("resize", scheduleStickyUpdate);
+
+            document.addEventListener("change", function (event) {
+                if (event.target && event.target.classList && event.target.classList.contains("m2-chk")) {
+                    recalcM2();
+                }
+            });
+
+            document.addEventListener("click", function (event) {
+                var noteBtn = event.target.closest ? event.target.closest("[data-m2-note]") : null;
+                if (noteBtn) {
+                    event.preventDefault();
+                    showNotePopup(noteBtn.getAttribute("data-m2-note"));
+                    return;
+                }
+
+                var lawBtn = event.target.closest ? event.target.closest("[data-m2-law]") : null;
+                if (lawBtn) {
+                    event.preventDefault();
+                    showLawPopup(lawBtn.getAttribute("data-m2-law"));
+                    return;
+                }
+
+                if (
+                    event.target &&
+                    (event.target.id === "m2CloseModalBtn" ||
+                        event.target.id === "m2ModalDoneBtn" ||
+                        event.target.id === "m2DetailModal")
+                ) {
+                    closeDetailModal();
+                    return;
+                }
+
+                var actionEl = event.target.closest ? event.target.closest("[data-m2-action]") : null;
+                if (!actionEl) return;
+                var action = actionEl.getAttribute("data-m2-action");
+                if (action === "open-master") {
+                    event.preventDefault();
+                    openMasterTaxCalc();
+                } else if (action === "reset-sim") {
+                    event.preventDefault();
+                    resetM2Simulation();
+                }
+            });
+        }
+
+        attachObservers();
+        lastAddBack = null;
+        lastChargeable = null;
+        lastTax = null;
+        recalcM2();
+        setTimeout(updateStickyVisibility, 50);
+    })();
+</script>
